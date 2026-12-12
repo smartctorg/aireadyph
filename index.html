@@ -1,369 +1,889 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Ready Pilipinas — AI Ready ASEAN in the Philippines | SmartCT</title>
-<meta name="description" content="Free, certifiable AI training for 30,909 Filipino K-12 teachers, tertiary students, and faculty. Part of AI Ready ASEAN under the AI Opportunity Fund 3.0, implemented in the Philippines by SmartCT.">
-<link rel="stylesheet" href="static/assets/css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Ready ASEAN Powered by AI Opportunity Fund: Asia-Pacific — Philippines</title>
+<meta name="description" content="Practical AI skills for K–12 teachers, college students and faculty across the Philippines. Find your course and session. Implemented by SmartCT.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#EE402F; --blue:#4285F4; --yellow:#FFCE00; --green:#34A550;
+  --navy:#00569D; --ink:#293B56; --sky:#C5E3F7; --cream:#FBF7E6; --amber:#DE884E;
+  --muted:#56657a; --line:#e3e6ea; --paper:#ffffff; --hh:76px;
+  --display:"Montserrat",sans-serif; --body:"Plus Jakarta Sans",sans-serif;
+  --stitch:2px dashed rgba(41,59,86,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px)}
+/* the page is cloth: a faint linen weave on cream */
+body{margin:0;font:16px/1.6 var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;
+  background-color:#fff;
+  background-image:repeating-linear-gradient(0deg,rgba(41,59,86,.035) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(41,59,86,.035) 0 1px,transparent 1px 5px)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;letter-spacing:-.015em;margin:0}
+a{color:var(--navy)}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbd{background:#fff3c4;border-bottom:2px dashed var(--amber);padding:0 .2em;color:var(--ink)}
+.sample{font:700 10.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#8a4b12;background:#fff3c4;border:1px dashed var(--amber);padding:2px 8px;white-space:nowrap}
+.cap{font:700 11.5px/1.35 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.hide{display:none!important}
+/* a label stitched onto the cloth */
+.label{background:var(--paper);border:2px solid var(--ink);position:relative;box-shadow:0 18px 40px -26px rgba(41,59,86,.55)}
+.label::before{content:"";position:absolute;inset:7px;border:var(--stitch);pointer-events:none}
+.swatch{display:inline-block;width:16px;height:16px;vertical-align:-3px;border:1px solid rgba(41,59,86,.35)}
+.swatch svg{display:block;width:100%;height:100%}
+.selvedge{display:block;width:100%;height:16px}
+
+header.top{position:sticky;top:0;z-index:40;height:var(--hh);background:var(--paper);border-bottom:2px solid var(--ink)}
+.top .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup .s{height:19px}.lockup .dv{width:1px;height:32px;background:#bbb}
+.lockup .b{height:var(--hh);display:block} /* official file, full canvas = safe zone */
+nav.links{margin-left:auto;display:flex;gap:20px;align-items:center;font:600 14px var(--display)}
+nav.links a{color:var(--ink);text-decoration:none}
+.menu{display:flex;gap:20px}
+.menu-cta{display:none!important}
+.menu-btn{display:none;align-items:center;gap:8px;background:none;border:2px solid var(--ink);padding:6px 12px;font:700 13.5px var(--display);cursor:pointer}
+.menu-btn .bars{width:16px;height:12px;background:linear-gradient(var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 7px,transparent 7px 10px,var(--ink) 10px 12px)}
+.menu-btn[aria-expanded=true] .bars{background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.5em;font:700 15px var(--display);padding:11px 20px;border:2px solid var(--ink);background:var(--ink);color:#fff!important;text-decoration:none;cursor:pointer;outline:1px dashed rgba(255,255,255,.55);outline-offset:-6px}
+.btn:hover{background:var(--navy);border-color:var(--navy)}
+.btn.sm{padding:7px 14px;font-size:13.5px}
+
+/* ===== the loom: the hero is a woven cloth of the four course patterns ===== */
+.loom{position:relative;border-bottom:2px solid var(--ink)}
+.cloth{position:absolute;inset:0;display:grid;grid-template-rows:repeat(4,1fr);gap:0}
+.band{position:relative;border:0;padding:0;margin:0;cursor:pointer;background:none;transition:opacity .45s,filter .45s;overflow:hidden;border-top:8px solid transparent;border-image:repeating-linear-gradient(90deg,#293B56 0 6px,#FBF7E6 6px 9px) 8}
+.band:first-child{border-top:0}
+.band svg.fill{position:absolute;inset:0;width:100%;height:100%}
+.band .tag{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 32px));top:50%;transform:translateY(-50%);background:var(--paper);border:2px solid var(--ink);padding:8px 14px 8px 12px;text-align:left;min-width:190px}
+.band .tag::before{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(41,59,86,.45)}
+.band .tag b{display:block;font:800 14.5px var(--display)}
+.band .tag span{font-size:12px;color:var(--muted)}
+.band .tag em{display:none;font:800 10.5px var(--display);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#fff;background:var(--ink);padding:1px 6px;margin-bottom:4px;width:fit-content}
+.cloth.pick .band{opacity:.22;filter:saturate(.4)}
+.cloth.pick .band.on{opacity:1;filter:none}
+.cloth.pick .band.on .tag em{display:block}
+.band:focus-visible{outline:4px solid var(--blue);outline-offset:-4px}
+.fringe{position:absolute;left:0;right:0;bottom:-18px;height:16px;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(41,59,86,.55) 3px 4.5px,transparent 4.5px 9px);z-index:2;pointer-events:none}
+.loom .wrap{position:relative;z-index:3;padding-top:56px;padding-bottom:64px;pointer-events:none}
+.loom .card{pointer-events:auto;max-width:600px;padding:36px 38px 32px}
+.kicker{color:var(--navy);margin:0 0 12px}
+.card h1{font-size:clamp(32px,3.3vw,46px);font-weight:800;margin:0 0 12px}
+.lede{font-size:16.5px;color:var(--muted);margin:0 0 24px}
+.sentence{border:0;margin:0;padding:0;min-width:0;font:700 clamp(21px,1.9vw,26px)/1.8 var(--display)}
+.slot{font:inherit;line-height:1.2;color:var(--navy);background:#fff;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:0 .18em;margin:0 .05em;max-width:100%;field-sizing:content;vertical-align:baseline}
+select.slot{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1em;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300569D' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right .22em center/.5em}
+select.slot option{font:500 16px var(--body);color:var(--ink)}
+input.slot{min-width:2.5em}
+input.slot::-webkit-calendar-picker-indicator{display:none!important}
+@supports not (field-sizing:content){input.slot{width:7em}}
+input.slot::placeholder,select.slot.unset{color:#8796aa}
+.slot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.slot.on{border-bottom:4px solid var(--c)}
+.slot.fixed{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.slot.ghost{color:#8796aa;background:transparent;border-bottom-style:dashed}
+.aids{display:flex;flex-wrap:wrap;gap:2px 18px;margin:12px 0 0;font-size:14px}
+.aids button,.aids a{background:none;border:0;padding:3px 0;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#where-aids{display:contents}
+.card-ack{display:flex;justify-content:flex-end;margin:18px -10px -14px 0}
+.card-ack img{width:min(100%,360px);height:auto;display:block} /* official file, full canvas = safe zone */
+.fit{margin-top:22px;border-top:var(--stitch);padding-top:18px}
+.fit:empty{display:none}
+.best{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;margin-bottom:10px}
+.best .sw{width:44px;height:44px;border:1.5px solid var(--ink)}
+.best .sw svg{display:block;width:100%;height:100%}
+.best b{display:block;font:800 18px/1.25 var(--display);margin:2px 0}
+.best span.m{font-size:13.5px;color:var(--muted)}
+.mini{list-style:none;margin:0 0 14px;padding:0;font-size:14.5px}
+.mini li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.mini .d{font:800 14px var(--display);min-width:56px}
+.mini .k{color:var(--muted);font-size:13px}
+.mini a{margin-left:auto;font-weight:700;text-decoration:none;white-space:nowrap;font-size:13.5px}
+.msg{font-size:14.5px;margin:0 0 12px}
+.fit-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.about-link{font-weight:700;font-size:14.5px;text-underline-offset:3px}
+
+/* ===== sections ===== */
+.sec{padding:0 0 84px}
+.sec>.selvedge{margin-bottom:64px}
+.sec-head{display:flex;align-items:end;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head .eye{color:var(--navy);margin:0 0 8px}
+.sec-head h2{font-size:clamp(28px,2.6vw,38px);font-weight:800}
+.sec-head .note{margin-left:auto;font-size:14px;color:var(--muted);max-width:30em}
+
+/* courses as fabric swatches */
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.track{display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.track .cloth-sw{height:150px;border-bottom:2px solid var(--ink);position:relative}
+.track .cloth-sw svg{display:block;width:100%;height:100%}
+.track .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.track .who{color:var(--muted)}
+.track h3{font-size:18.5px}
+.track .m{font-size:13.5px;font-weight:600}
+.track p{margin:0;font-size:14.5px;color:var(--muted);flex:1}
+.track button{align-self:flex-start;background:none;border:0;padding:0;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px}
+.track{cursor:pointer}
+.track:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent),0 18px 40px -26px rgba(41,59,86,.55)}
+.track.on{box-shadow:0 0 0 5px var(--c),0 18px 40px -26px rgba(41,59,86,.55);transform:translateY(-4px)}
+.track .choose{text-decoration:none!important;border:2px solid var(--ink);padding:6px 12px!important;font:700 13.5px var(--display)!important;color:var(--ink)!important;background:#fff}
+.track .choose[aria-pressed=true]{background:var(--ink);color:#fff!important}
+#course-preview{margin-top:28px}
+.cp-head{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;margin:18px 0 20px}
+.cp-sw{width:56px;height:56px;border:1.5px solid var(--ink)}
+.cp-sw svg{display:block;width:100%;height:100%}
+.cp-head h3{font-size:21px;margin:2px 0}
+.cp-head .m{font-size:14px;font-weight:600}
+.cp-p{font-size:14.5px;margin:0 0 6px}
+.must{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;padding:13px 16px;margin:12px 0;font:700 16px/1.4 var(--display)}
+.must a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.must-i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--ink);font:800 16px var(--display);display:grid;place-items:center}
+.cp-go{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px dashed rgba(41,59,86,.3)}
+.cp-go a:not(.btn){font-weight:700}
+
+/* the woven map */
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:24px}
+.tally button{background:none;border:0;border-left:var(--stitch);padding:6px 20px 6px 22px;text-align:left;cursor:pointer}
+.tally button:first-child{border-left:0;padding-left:0}
+.tally b{display:block;font:800 clamp(38px,3.6vw,52px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tally span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.tally button:hover span,.tally button:focus-visible span{color:var(--navy);text-decoration:underline}
+.mapgrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0}
+.panel{padding:26px 26px 22px;border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:20px}
+.panel h3{font:700 11.5px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
+.layers{display:grid;gap:6px}
+.layers button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;padding:9px 12px;cursor:pointer;font:600 14.5px var(--body)}
+.layers button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--ink);font-weight:700}
+.layers svg{width:16px;height:16px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:inline-flex;gap:7px;align-items:center;border:1.5px solid var(--line);background:#fff;padding:5px 10px;cursor:pointer;font:600 13px var(--body)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.zoom{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px}
+.zoom button{background:none;border:0;padding:2px 0;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.zoom button[aria-pressed=true]{color:var(--ink);text-decoration:none;font-weight:800}
+.summary{font:700 17px/1.4 var(--display);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.detail{border-top:var(--stitch);padding-top:14px;font-size:14px;min-height:80px}
+.detail b{font-family:var(--display)}
+.detail ul{margin:6px 0 0;padding-left:1.1em}
+.detail li{margin:3px 0}
+details.table summary{cursor:pointer;color:var(--navy);font-weight:600;font-size:14px}
+details.table table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+details.table td,details.table th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+details.table td:last-child,details.table th:last-child{text-align:right}
+.mapbox{position:relative;min-height:600px;height:min(92vh,960px);background:var(--paper)}
+svg#wmap{position:absolute;inset:0;width:100%;height:100%}
+.warp line{stroke:#e9e2cf;stroke-width:1.2}
+.prov rect.c{transition:fill .45s}
+.prov rect.h{fill:#fff;opacity:.28;pointer-events:none}
+.prov rect.v{fill:#293B56;opacity:.07;pointer-events:none}
+.prov{cursor:pointer}
+.prov.hov rect.c{stroke:#293B56;stroke-width:.9}
+.prov.sel rect.c{stroke:#293B56;stroke-width:1.4}
+.mk{pointer-events:none;transition:opacity .4s}
+.tip{position:absolute;pointer-events:none;background:var(--paper);border:2px solid var(--ink);padding:6px 10px;font-size:13px;line-height:1.35;max-width:240px;opacity:0;transition:opacity .15s;z-index:5}
+.tip b{font-family:var(--display);display:block}
+
+/* how it works: the cloth grows */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0;padding:0}
+.step{padding:20px 22px 22px}
+.step svg{display:block;width:100%;height:auto;margin-bottom:14px;border:1.5px solid var(--ink);background:#fff}
+.step .when{color:var(--navy);margin:0 0 4px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step h3 span{font-size:13px;color:var(--muted);font-weight:700;margin-right:6px}
+.step p{margin:0;font-size:14.5px;color:var(--muted)}
+.step .swatch svg{border:0;margin:0;width:100%;height:100%}
+.only-tag{display:inline-flex;align-items:center;gap:7px;width:fit-content;font:800 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 9px 4px 5px;margin:0 0 10px}
+.only-tag .swatch{border-color:#fff}
+.step.only{border-color:var(--red)}
+.full{margin-top:24px}
+.full summary{list-style:none;cursor:pointer;padding:18px 26px;font:800 17px var(--display);display:flex;align-items:center;gap:12px}
+.full summary::-webkit-details-marker{display:none}
+.full summary:focus-visible{outline:3px solid var(--blue);outline-offset:-6px}
+.full .plus{width:22px;height:22px;border:2px solid var(--ink);position:relative;flex:none}
+.full .plus::before,.full .plus::after{content:"";position:absolute;background:var(--ink);left:50%;top:50%;transform:translate(-50%,-50%)}
+.full .plus::before{width:10px;height:2px}.full .plus::after{width:2px;height:10px}
+.full[open] .plus::after{display:none}
+.fs{padding:0 26px 26px;border-top:var(--stitch);margin:0 7px}
+.fs-lede{color:var(--muted);margin:18px 0 18px}
+.fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.fs-grid section{padding:4px 0}
+.fs-col{display:flex;flex-direction:column;gap:20px}
+.fs-grid section.only{grid-column:1/-1}
+.fs-div{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:4px 0 0;width:100%}
+.fs-grid section.only{border-left:6px solid var(--red);padding-left:16px}
+.fs-grid h3{font-size:17px;margin-bottom:4px}
+.fs-grid h3 span{font-size:13px;color:var(--muted);margin-right:6px}
+.fs-grid .when{color:var(--navy);margin:0 0 8px}
+.fs-grid ul{margin:0;padding-left:1.15em;font-size:14.5px}
+.fs-grid li{margin:5px 0}
+.fs-grid ul ul{margin:4px 0 4px;list-style:"– "}
+.fs-note{font-size:14px;color:var(--muted);margin:10px 0 0;font-style:italic}
+
+/* sessions */
+.slist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sess{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:14px 18px 14px 6px;background:var(--paper);border:1.5px solid var(--ink)}
+.sess .d{font:800 22px/1 var(--display);text-align:center}
+.sess .d small{display:block;font:700 10.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sess b{display:block;font-weight:700}
+.sess .t{font-size:13.5px;color:var(--muted)}
+.sess .r{text-align:right;font-size:13.5px;white-space:nowrap}
+.sess .r a{font-weight:700;text-decoration:none}
+.low{color:#b3261e;font-weight:700}
+.more{margin-top:16px;background:none;border:0;padding:0;font:700 14.5px var(--display);color:var(--navy);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sub{color:var(--navy);margin:30px 0 12px}
+.empty{grid-column:1/-1;list-style:none;padding:22px 26px;font-size:15.5px;color:var(--ink);margin:0}
+.empty.start{margin:0 0 24px;font:700 17px/1.45 var(--display)}
+.mapgrid.nodata{grid-template-columns:1fr}
+.mapgrid.nodata .panel{display:none}
+.sfilter{margin:-12px 0 22px}
+.sfilter .near{margin-left:8px}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.story{display:flex;flex-direction:column}
+.story .top{height:14px;border-bottom:2px solid var(--ink)}
+.story .top svg{display:block;width:100%;height:100%}
+.story .in{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.story q{display:block;font:600 18px/1.45 var(--display);quotes:"“" "”"}
+.story .who span{display:block;font-size:14px;color:var(--muted)}
+.story .place{color:var(--navy)}
+
+/* register */
+.reg{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+.reg .label{padding:34px 38px}
+.ready{list-style:none;padding:0;margin:12px 0 22px;display:grid;gap:8px}
+.reg-session{margin:0 0 16px;font-size:14.5px}
+.reg-session .yours{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;border:2px solid var(--ink);padding:12px 16px;background:#fff}
+.reg-session .yours b{font-family:var(--display)}
+.reg-session .yours .d{font:800 18px var(--display);grid-row:span 2}
+.reg-session .hint{color:var(--muted);margin:0}
+.reg-h{font-size:17px;margin:22px 0 8px}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:15px}
+.why li::before{content:"";width:12px;height:12px;margin-top:6px;background:var(--ink);box-shadow:inset 0 0 0 3px #fff,0 0 0 1.5px var(--ink)}
+.why b{font-family:var(--display)}
+.ready li{display:flex;gap:10px}
+.ready li::before{content:"✓";flex:none;font-weight:800;color:var(--green)}
+.rem{list-style:none;margin:0;padding:0}
+.rem li{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(41,59,86,.3);font-size:15px}
+.rem b{font-family:var(--display)}
+.about p{margin:0 0 12px;color:var(--muted);max-width:52em}
+.faq{padding:10px 30px}
+.qa{border-top:1px dashed rgba(41,59,86,.3)}
+.qa:first-child{border-top:0}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 0;font:700 16.5px/1.35 var(--display)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qa .plus{width:20px;height:20px;border:2px solid var(--ink);position:relative;flex:none}
+.qa .plus::before,.qa .plus::after{content:"";position:absolute;background:var(--ink);left:50%;top:50%;transform:translate(-50%,-50%)}
+.qa .plus::before{width:9px;height:2px}.qa .plus::after{width:2px;height:9px}
+.qa[open] .plus::after{display:none}
+.qa p{margin:0 0 18px 34px;font-size:15.5px;color:var(--muted);max-width:none}
+
+
+footer{background:var(--paper);border-top:2px solid var(--ink)}
+.fbands{display:grid;grid-template-columns:repeat(4,1fr);height:64px;border-bottom:2px solid var(--ink)}
+.fbands svg{display:block;width:100%;height:100%}
+footer .fwrap{display:flex;flex-direction:column;gap:6px;padding-top:18px;padding-bottom:20px}
+footer .flogos .b{height:76px}
+footer .ftext{max-width:52em}
+footer .ack{font-size:14.5px;margin:0 0 8px}
+footer .impl{font-size:13.5px;color:var(--muted);margin:0}
+footer .fbottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:4px}
+footer .fack{height:96px;width:auto;max-width:100%;display:block;margin-left:auto}
+footer .colo{font-size:12.5px;color:var(--muted)}
+footer .colo p{margin:0 0 6px}
+.credits summary{list-style:none;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;color:var(--muted);border-radius:50%;margin:0 0 6px -3px}
+.credits summary::-webkit-details-marker{display:none}
+.credits summary:hover,.credits[open] summary{color:var(--ink);background:#eef1f5}
+.credits summary:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.credits summary svg{width:18px;height:18px}
+
+@media (max-width:1000px){
+  .menu-btn{display:inline-flex}
+  .menu{display:none;position:absolute;top:var(--hh);left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);box-shadow:0 18px 30px -20px rgba(41,59,86,.5);border-top:8px solid transparent;border-image:repeating-linear-gradient(90deg,#EE402F 0 8px,#FBF7E6 8px 12px,#4285F4 12px 20px,#FBF7E6 20px 24px,#34A550 24px 32px,#FBF7E6 32px 36px,#FFCE00 36px 44px,#FBF7E6 44px 48px) 8}
+  .menu.open{display:flex}
+  .menu a{padding:14px 24px;font:700 17px var(--display);border-top:1px dashed rgba(41,59,86,.3)}
+  .menu a:first-child{border-top:0}
+  .menu a.menu-cta{margin:12px 24px 18px;justify-content:center;border-top:2px solid var(--ink);color:#fff}
+  .tracks,.steps{grid-template-columns:1fr 1fr}
+  .mapgrid{grid-template-columns:1fr}
+  .panel{border-right:0;border-bottom:2px solid var(--ink)}
+  .mapbox{height:72vh;min-height:460px}
+  .slist,.stories,.reg,.fs-grid{grid-template-columns:1fr}
+  .tally{grid-template-columns:1fr 1fr;gap:14px 0}
+  .tally button:nth-child(3){border-left:0;padding-left:0}
+}
+/* below 980px the card and the band tags would collide: stack the card above the bands */
+@media (max-width:980px){
+  .loom{display:flex;flex-direction:column}
+  .cloth{position:relative;order:2;grid-template-rows:repeat(4,86px)}
+  .band .tag{right:24px;min-width:0}
+  .loom .wrap{width:100%;padding-top:28px;padding-bottom:28px}
+  .loom .card{max-width:none}
+  .fringe{bottom:-18px}
+}
+@media (max-width:560px){
+  .band .tag{right:16px}
+  .loom .wrap{padding:20px 16px}
+  .loom .card{padding:26px 22px 22px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .faq{padding:6px 18px}
+  .top .wrap{gap:10px}
+  nav.links{gap:8px}
+  .menu-btn{padding:8px 9px}
+  .menu-btn .mlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .top-cta{padding:7px 11px!important;font-size:13px!important}
+  :root{--hh:62px}
+  .lockup{gap:8px}.lockup .s{height:15px}
+  .tracks,.steps{grid-template-columns:1fr}
+  .sess{grid-template-columns:50px 1fr}.sess .r{grid-column:2;text-align:left}
+  .fbands{height:40px}
+  }
+@media (max-width:440px){ .top-cta{display:none!important} .menu-cta{display:flex!important} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-
-<div class="mockup-note"><strong>MOCK-UP</strong> · Landing page draft for Milestone 1 submission · Final URL and AVPN gateway integration to follow</div>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" role="presentation"></span>
-      <span class="brand-text">AI Ready Pilipinas <small>AI Ready ASEAN · Philippines</small></span>
-    </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#overview">Overview</a>
-      <a href="#tracks">Who it's for</a>
-      <a href="#journey">Learning journey</a>
-      <a href="#modules">Modules</a>
-      <a href="#progress">Progress</a>
-      <a class="nav-cta" href="#register">Register Now</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <span class="geo-coral"></span>
-  <div class="wrap">
-    <span class="kicker">AI Ready ASEAN · Part of AI Opportunity Fund 3.0</span>
-    <h1>Practical, certifiable AI skills, <em>para sa bawat Pilipinong guro at mag-aaral.</em></h1>
-    <p class="lede">
-      AI Ready Pilipinas equips 30,909 Filipino K-12 teachers, tertiary students,
-      and faculty members with free, Google-certified AI competencies — from the
-      Gemini Certified Educator credential to Google DeepMind AI research
-      foundations. Implemented in the Philippines by SmartCT as part of the
-      regional AI Ready ASEAN programme.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#register">Start your learning journey</a>
-      <a class="btn btn-ghost-1" href="#tracks">Find your track</a>
-      <a class="btn btn-ghost-2" href="#journey">How it works</a>
-    </div>
-    <p class="hero-note">Registration begins on the AI Opportunity Fund gateway platform — your click from the gateway card marks your official training start.</p>
-  </div>
-</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="pdefs"></defs></svg>
+<header class="top"><div class="wrap">
+  <div class="lockup"><a href="https://smartct.org/"><img class="s" src="assets/logo-smartct.png" alt="SmartCT"></a><span class="dv" aria-hidden="true"></span><img class="b" src="assets/logo-air-horizontal.svg" alt="AI Ready ASEAN Powered by AI Opportunity Fund: Asia-Pacific"></div>
+  <nav class="links" aria-label="Page">
+    <div class="menu" id="menu"><a href="#courses">Courses</a><a href="#map">Our map</a><a href="#how">How it works</a><a href="#sessions">Sessions</a><a href="#stories">Stories</a><a href="#faq">FAQ</a><a href="#about">About</a><a class="btn menu-cta" href="#register">Pre-register</a></div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="mlabel">Menu</span></button>
+    <a class="btn sm top-cta" href="#register">Pre-register</a>
+  </nav>
+</div></header>
 
 <main>
-
-<section>
+<!-- the loom -->
+<section class="loom" aria-labelledby="h1">
+  <div class="cloth" id="cloth" role="group" aria-label="The four courses, as woven bands. Choose one."></div>
+  <div class="fringe" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="section-label" id="overview">Programme overview</p>
-    <h2 class="section-title">Free AI training with credentials employers and schools recognise</h2>
-    <div class="two-col">
-      <div class="prose">
-        <p>
-          AI Ready ASEAN is a regional programme of the <b>ASEAN Foundation</b>,
-          supported by <b>Google.org</b> through the AI Opportunity Fund 3.0 and
-          coordinated with <b>AVPN</b>, with the ambition of reaching 175,000
-          citizens across Southeast Asia with essential AI skills. In the
-          Philippines, <b>SmartCT</b> is the Local Implementing Partner, running
-          the programme as <b>AI Ready Pilipinas</b> from September 2026 to July 2028.
-        </p>
-        <p>
-          Every learner completes a blended track — live onboarding and workshop
-          sessions facilitated in English, Filipino, and other Philippine
-          languages, plus self-paced Google
-          for Education or Google DeepMind modules — and earns a uniquely coded
-          SmartCT completion certificate on top of their Google credential.
-        </p>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><span class="num">30,909</span><span class="lbl">direct beneficiaries nationwide</span></div>
-        <div class="stat"><span class="num">479k+</span><span class="lbl">students reached via teacher cascade</span></div>
-        <div class="stat"><span class="num">4</span><span class="lbl">tracks for teachers, students &amp; faculty</span></div>
-        <div class="stat"><span class="num">₱0</span><span class="lbl">cost to learners — fully grant-funded</span></div>
-      </div>
-    </div>
-    <div class="callout cobalt">
-      <strong>Connected to the AVPN gateway.</strong> This page links directly with
-      AVPN's learning navigation and data management platform: you register on the
-      gateway, click through to your course here, and your completion is verified
-      back against gateway records.
+    <div class="label card">
+      <p class="kicker cap">AI Ready ASEAN Powered by AI Opportunity Fund: Asia-Pacific · Philippines</p>
+      <h1 id="h1">Practical AI skills, woven across the Philippines.</h1>
+      <p class="lede">Four courses for K–12 teachers, college students and faculty. Get certified by Google, earn a certificate of completion, and share what you learn.</p>
+      <form id="fit-form" novalidate>
+        <fieldset class="sentence">
+          <legend class="sr">Find your course and session</legend>
+          <span>I'm a</span>
+          <label class="sr" for="role">Who you are</label><select id="role" class="slot unset">
+            <option value="">choose one</option>
+            <option value="teacher">K–12 teacher</option>
+            <option value="student">college student</option>
+            <option value="faculty">faculty member</option>
+            <option value="other">lifelong learner</option>
+          </select>
+          <span>who wants to</span>
+          <span id="goal-slot"></span><span id="where-part">
+          <span>in</span>
+          <label class="sr" for="in">Your province or city, or online</label><input id="in" class="slot" list="places" placeholder="your province" autocomplete="off" enterkeyhint="search"></span><span>.</span>
+          <datalist id="places"></datalist>
+        </fieldset>
+        <p class="aids"><span id="where-aids"><button id="geo" type="button">Use my location</button><button id="go-online" type="button">I'd rather join online</button></span><a href="#courses">See all courses</a></p>
+      </form>
+      <div class="fit" id="fit" aria-live="polite"></div>
+      <div class="card-ack"><img src="assets/logo-collaboration.svg" alt="An initiative led by the ASEAN Foundation, in collaboration with AVPN, with support from Google.org and ADB"></div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="sec" id="courses">
+  <svg class="selvedge" data-selvedge></svg>
   <div class="wrap">
-    <p class="section-label" id="tracks">Who it's for</p>
-    <h2 class="section-title">Four tracks, one for every role in Philippine education</h2>
-    <div class="card-grid">
-      <a class="card" href="#modules">
-        <span class="chip chip-teachers">K-12 Teachers</span>
-        <h3>AI Para sa Guro</h3>
-        <p>Master generative AI for the Philippine classroom and earn the
-           Google Certified Gemini Educator credential — then cascade what you
-           learned to at least 30 of your own students.</p>
-        <span class="card-meta"><b>10.5 hours</b> · Gemini Certified Instructor path · 15,987 slots</span>
-        <span class="card-cta">See the teacher track →</span>
-      </a>
-      <a class="card" href="#modules">
-        <span class="chip chip-students">Tertiary Students</span>
-        <h3>AI Ready Iskolar — Gemini Track</h3>
-        <p>Learn to use Google AI across your coursework and graduate with the
-           Google Certified Gemini University Student credential — a verifiable
-           signal for your first job applications.</p>
-        <span class="card-meta"><b>10 hours</b> · Gemini Certified Student path · 12,698 slots</span>
-        <span class="card-cta">See the student track →</span>
-      </a>
-      <a class="card" href="#modules">
-        <span class="chip chip-stem">STEM Students</span>
-        <h3>AI Ready Iskolar — DeepMind Track</h3>
-        <p>For students in CS, data science, engineering, and math: build and
-           train your own small language model through Google DeepMind's
-           AI Research Foundations courses.</p>
-        <span class="card-meta"><b>10 hours</b> · Google DeepMind path · 1,513 slots</span>
-        <span class="card-cta">See the DeepMind track →</span>
-      </a>
-      <a class="card" href="#modules">
-        <span class="chip chip-faculty">Tertiary Faculty</span>
-        <h3>AI Para sa Mananaliksik</h3>
-        <p>For faculty and researchers: DeepMind AI research foundations plus an
-           AI Action Plan workshop to integrate AI into one course you teach or
-           one research activity.</p>
-        <span class="card-meta"><b>9 hours</b> · Google DeepMind path · 711 slots</span>
-        <span class="card-cta">See the faculty track →</span>
-      </a>
-    </div>
-    <div class="callout teal">
-      <strong>Designed to fit real schedules:</strong> weekend and
-      weekday-evening session options, live sessions capped at 2 hours, and an
-      asynchronous-heavy design so learning fits around teaching loads,
-      coursework, and caregiving responsibilities.
+    <div class="sec-head"><div><p class="eye cap">Courses</p><h2>Choose your course</h2></div></div>
+    <div class="tracks" id="tracks"></div>
+    <details class="label full" id="course-preview">
+      <summary><span class="plus" aria-hidden="true"></span><span id="cp-sum">See course details</span></summary>
+      <div class="fs" id="cp-body"></div>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="map">
+  <svg class="selvedge" data-selvedge></svg>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eye cap">Our map</p><h2>Where we've been</h2></div><p class="note">Updated <span id="updated"></span>.</p></div>
+    <div class="tally" id="tally"></div>
+    <div class="label mapgrid">
+      <div class="panel">
+        <div><h3 id="lay-h">Show</h3><div class="layers" id="layers" role="group" aria-labelledby="lay-h"></div></div>
+        <div><h3 id="crs-h">Course</h3><div class="chips" id="chips" role="group" aria-labelledby="crs-h"></div></div>
+        <div><h3 id="zm-h">Zoom</h3><div class="zoom" id="zoom" role="group" aria-labelledby="zm-h"></div></div>
+        <div><p class="summary" id="summary" aria-live="polite"></p><div class="legend" id="legend" style="margin-top:10px"></div></div>
+        <div class="detail" id="detail"></div>
+        <details class="table"><summary>View as a table</summary><table id="table"></table></details>
+      </div>
+      <div class="mapbox" id="mapbox">
+        <svg id="wmap" viewBox="40 20 540 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Woven map of the Philippines; the table beside it lists the same figures">
+          <g class="warp" id="warp"></g><g id="cells"></g><g id="marks"></g>
+        </svg>
+        <div class="tip" id="tip"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="sec" id="how">
+  <svg class="selvedge" data-selvedge></svg>
   <div class="wrap">
-    <p class="section-label" id="journey">Learning journey</p>
-    <h2 class="section-title">From gateway registration to certificate in six steps</h2>
-    <ol class="steps">
-      <li>
-        <strong>Register on the AI Opportunity Fund gateway</strong>
-        <p>Create your learner account on AVPN's gateway platform and find the
-           AI Ready Pilipinas card. Clicking through to this page logs your
-           official training start.</p>
-      </li>
-      <li>
-        <strong>Complete the pre-survey and pick your track</strong>
-        <p>Answer the baseline survey, then choose the track that matches your
-           role — teacher, student, STEM student, or faculty. Your school or
-           HEI focal person can confirm eligibility.</p>
-      </li>
-      <li>
-        <strong>Join your live onboarding session</strong>
-        <p>A 1.5-hour guided session (online or in person) walks you through the
-           platform, the Filipino companion guide, and what completion requires.
-           Offered on weekends and weekday evenings.</p>
-      </li>
-      <li>
-        <strong>Learn at your own pace</strong>
-        <p>Work through your Google for Education or Google DeepMind modules
-           whenever it suits you. Recordings, downloadable content for
-           low-bandwidth areas, and Regional Coordinator check-ins keep you on
-           track.</p>
-      </li>
-      <li>
-        <strong>Earn your Google credential</strong>
-        <p>Pass the Gemini Educator or Gemini University Student certification
-           exam, or complete your DeepMind course badges — with a SmartCT
-           preparation pack and one retake window included.</p>
-      </li>
-      <li>
-        <strong>Claim your SmartCT completion certificate</strong>
-        <p>Attend your closing workshop, submit your final output (cascade plan
-           or AI Action Plan where required), and receive your uniquely coded
-           certificate — verified against the AVPN gateway.</p>
-      </li>
+    <div class="sec-head"><div><p class="eye cap">Three steps, plus one for teachers</p><h2>How it works</h2></div></div>
+    <ol class="steps" id="steps">
+      <li class="label step"><p class="cap when">About 1 week before</p><h3><span>1</span>Sign up and prepare</h3><p>Pre-register with SmartCT using your Google email and your full name as on your ID. We'll email your modules and your AVPN platform link.</p></li>
+      <li class="label step"><p class="cap when">About 3 hours (4 for faculty)</p><h3><span>2</span>Attend and get Google certified</h3><p>A guided review with a SmartCT Master Trainer, then your exam or skills challenge in one sitting.</p></li>
+      <li class="label step"><p class="cap when">A few days after</p><h3><span>3</span>Get your certificate of completion</h3><p>SmartCT checks your result. Answer a 2-minute survey and download your certificate of completion.</p></li>
+      <li class="label step only"><span class="only-tag"><span class="swatch" data-sw="teachers"></span>K–12 teachers only</span><p class="cap when">Within 30–45 days</p><h3><span>+</span>Share what you learned</h3><p>Teach AI basics to your students, then send us a short report.</p></li>
     </ol>
+    <details class="label full" id="full-steps">
+      <summary><span class="plus" aria-hidden="true"></span>See the full instructions</summary>
+      <div class="fs">
+        <p class="fs-lede">Get certified by Google, earn your certificate of completion, and share what you learn.</p>
+        <div class="fs-grid">
+          <section><h3><span>1</span>Sign up and prepare</h3><p class="cap when">About 1 week before your session</p>
+            <ul><li><a href="#register">Pre-register with SmartCT</a>. Use your Google email and your full name exactly as on your ID.</li>
+              <li>Check your email for our welcome message. It has:<ul><li>your self-paced learning modules;</li><li>your AI Opportunity Learning Platform (AVPN) registration link and course code;</li><li>your exam registration link, for K–12 teachers and general students.</li></ul></li>
+              <li>Before your session:<ul><li>register on the AVPN platform and answer the 1-minute pre-survey;</li><li>register for your exam, if your course has one;</li><li>go through the self-paced modules if you can. Don't worry if you can't finish them: your Master Trainer will review everything with you during the session.</li></ul></li></ul>
+            <p class="fs-note">Not registered yet? Don't worry. We'll walk you through it at the start of the session.</p></section>
+          <div class="fs-col">
+          <section><h3><span>2</span>Attend your session and get Google certified</h3><p class="cap when">About 3 hours (about 4 hours for faculty)</p>
+            <ul><li>Check-in and registration help.</li><li>Guided review with a SmartCT Master Trainer.</li>
+              <li>Take your exam or skills challenge together in one sitting, and earn your Google certificate or skill badge:<ul><li>K–12 teachers: Google Gemini Certified Educator;</li><li>general students: Google Gemini Certified Student;</li><li>STEM students and faculty: Google DeepMind skill badge.</li></ul></li>
+              <li>Submit your proof to SmartCT before you leave.</li></ul></section>
+          <section><h3><span>3</span>Get your certificate of completion</h3><p class="cap when">A few days after your session</p>
+            <ul><li>SmartCT verifies your result.</li><li>Watch for our message, then tap the link, answer the 2-minute post-survey, and download your certificate of completion. You'll have it on top of your Google credential.</li></ul></section>
+          </div>
+          <hr class="fs-div">
+          <section class="only"><span class="only-tag"><span class="swatch" data-sw="teachers"></span>K–12 teachers only</span><h3><span>+</span>Share what you learned</h3><p class="cap when">Within 30–45 days of your session</p>
+            <ul><li>Teach AI basics to your students.</li><li>Submit your cascade report: date, class, number of students, and a photo.</li></ul></section>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
-<section>
+<section class="sec" id="sessions">
+  <svg class="selvedge" data-selvedge></svg>
   <div class="wrap">
-    <p class="section-label" id="modules">Training modules</p>
-    <h2 class="section-title">Official Google learning paths, localised by SmartCT</h2>
-    <div class="two-col">
-      <div>
-        <h3 style="color:var(--blue-deep); margin-bottom:0.8rem;">Gemini for Education <span style="font-size:0.75rem; color:var(--ink-soft); font-weight:500;">(Teachers &amp; Students)</span></h3>
-        <ol class="module-list">
-          <li>Generative AI for Educators with Gemini
-            <small>Self-study · Google for Education · Teacher track</small></li>
-          <li>Your Essential Guide to Google AI for College
-            <small>Self-study · Google for Education · Student track</small></li>
-          <li>AI Boost Bites &amp; Introduction to Responsible AI
-            <small>Micro-courses with completion badges</small></li>
-          <li>Google Certified Gemini Educator / University Student Exam
-            <small>3-hour certification exam · one retake window provided</small></li>
-        </ol>
-      </div>
-      <div>
-        <h3 style="color:var(--blue-deep); margin-bottom:0.8rem;">Google DeepMind: AI Research Foundations <span style="font-size:0.75rem; color:var(--ink-soft); font-weight:500;">(STEM Students &amp; Faculty)</span></h3>
-        <ol class="module-list">
-          <li>Build Your Own Small Language Model
-            <small>Self-study · DeepMind LMS badge on completion</small></li>
-          <li>Train a Small Language Model
-            <small>Self-study · DeepMind LMS badge on completion</small></li>
-          <li>Represent Your Language Data
-            <small>Self-study · DeepMind LMS badge on completion</small></li>
-          <li>Design and Train Neural Networks
-            <small>Self-study · DeepMind LMS badge on completion</small></li>
-        </ol>
-      </div>
-    </div>
-    <div class="callout gold">
-      <strong>Every track adds Filipino-context sessions:</strong> Philippine
-      classroom case studies, discipline application workshops, a Filipino-English
-      AI/ML glossary, and facilitation guides in Filipino — the difference between
-      generic AI training and AI training that lands.
-    </div>
+    <div class="sec-head"><div><p class="eye cap">Schedule</p><h2 id="sess-h">Upcoming sessions</h2></div><p class="note">We'll email you the venue.</p></div>
+    <div class="chips sfilter" id="schips" role="group" aria-label="Show sessions for"></div>
+    <ul class="slist" id="slist"></ul>
+    <button type="button" class="more" id="more"></button>
+    <p class="sub cap" id="olabel">Online, open to everyone</p>
+    <ul class="slist" id="olist"></ul>
   </div>
 </section>
 
-<section>
+<section class="sec" id="stories">
+  <svg class="selvedge" data-selvedge></svg>
   <div class="wrap">
-    <p class="section-label" id="register">Registration details</p>
-    <h2 class="section-title">How to register</h2>
-    <div class="two-col">
-      <div class="prose">
-        <p>
-          Registration is <b>free</b> and opens with the first cohorts in
-          <b>late 2026</b>, with new cohorts running nationwide through 2028 —
-          schedules and locations will be announced here as they are confirmed.
-          Teachers are nominated through their DepEd School Division; students
-          and faculty register through their partner HEI focal person — or
-          directly via the gateway.
-        </p>
-        <div class="btn-row" style="margin-top:1.4rem">
-          <a class="btn btn-primary" href="#" title="Placeholder — AVPN gateway URL to be inserted">Register on the AI Opportunity Fund Gateway</a>
-        </div>
-        <div class="callout coral">
-          <strong>What you'll need:</strong> a valid school or HEI affiliation, an
-          email address, about 9–10.5 hours across roughly six weeks, and
-          attendance at the required live sessions for your track.
-        </div>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Track</th><th>Certificate requires</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><b>AI Para sa Guro</b></td>
-                <td>Pass the Gemini Educator exam · attend 2 of 3 live sessions · submit your 1-page Cascade Plan</td></tr>
-            <tr><td><b>Iskolar — Gemini</b></td>
-                <td>Pass the Gemini University Student exam · attend 1 of 2 live sessions</td></tr>
-            <tr><td><b>Iskolar — DeepMind</b></td>
-                <td>Submit 3 of 4 DeepMind course badges · attend 1 of 2 live sessions</td></tr>
-            <tr><td><b>AI Para sa Mananaliksik</b></td>
-                <td>Submit 3 of 4 DeepMind course badges · attend 1 of 2 live sessions · submit your 1-page AI Action Plan</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <div class="sec-head"><div><p class="eye cap">Stories</p><h2>In their own words</h2></div><p class="note">Share yours: <a href="mailto:aireadyasean@smartct.org">aireadyasean@smartct.org</a></p></div>
+    <div class="stories" id="storylist"></div>
   </div>
 </section>
 
-<section>
+<section class="sec" id="register">
+  <svg class="selvedge" data-selvedge></svg>
+  <div class="wrap reg">
+    <div class="label"><p class="cap" style="color:var(--navy);margin:0 0 8px">Pre-register</p><h2 style="font-size:30px;font-weight:800">Pre-register with SmartCT first</h2>
+      <p class="must" role="note"><span class="must-i" aria-hidden="true">!</span><span>Pre-register before your session, so your certificate counts.</span></p>
+      <h3 class="reg-h">Why it matters</h3>
+      <ul class="why">
+        <li><span><b>Your course code.</b> We email your AVPN platform link and course code, so your learning is recorded for the programme.</span></li>
+        <li><span><b>Your materials.</b> You get your modules and your exam link before the session.</span></li>
+        <li><span><b>Your seat.</b> We save your place and email you the venue.</span></li>
+        <li><span><b>Your certificate.</b> We match your Google result to your registration, then send your certificate of completion.</span></li>
+      </ul>
+      <h3 class="reg-h">Have these ready</h3>
+      <p style="color:var(--muted);margin:0">About a week before your session.</p>
+      <ul class="ready"><li>Your Google email, the same one you'll use on the AVPN platform</li><li>Your full name exactly as on your ID</li><li>Your course and your chosen session</li></ul>
+      <div class="reg-session" id="reg-session" aria-live="polite"></div>
+      <a class="btn" id="reg-btn" href="https://forms.gle/tCfPVV6oTTMa7QvZ9" target="_blank" rel="noopener"><span id="reg-btn-t">Pre-register now</span> ↗<span class="sr"> (opens in a new tab)</span></a></div>
+    <div><p class="cap" style="color:var(--navy);margin:0 0 14px">Remember</p><ul class="rem" id="rem"></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <svg class="selvedge" data-selvedge></svg>
   <div class="wrap">
-    <p class="section-label" id="progress">Programme progress</p>
-    <h2 class="section-title">Real-time beneficiary progress</h2>
-    <div class="two-col">
-      <div class="progress-panel">
-        <h3>Beneficiaries trained to date</h3>
-        <div class="progress-item">
-          <div class="plabel"><span>K-12 Teachers</span><b>0 / 15,987</b></div>
-          <div class="pbar"><span style="width:0%"></span></div>
-        </div>
-        <div class="progress-item">
-          <div class="plabel"><span>Tertiary Students — Gemini</span><b>0 / 12,698</b></div>
-          <div class="pbar pink"><span style="width:0%"></span></div>
-        </div>
-        <div class="progress-item">
-          <div class="plabel"><span>Tertiary Students — DeepMind</span><b>0 / 1,513</b></div>
-          <div class="pbar sky"><span style="width:0%"></span></div>
-        </div>
-        <div class="progress-item">
-          <div class="plabel"><span>Tertiary Faculty</span><b>0 / 711</b></div>
-          <div class="pbar red"><span style="width:0%"></span></div>
-        </div>
-        <p class="progress-fine">Mock-up placeholder — live counters will draw from
-           AVPN gateway completion data and be updated regularly.</p>
-      </div>
-      <div class="prose">
-        <p>
-          This dashboard tracks verified course completions against the
-          programme's 30,909-beneficiary target, alongside the indirect reach of
-          the teacher cascade — every certified teacher delivers an AI learning
-          session to at least 30 of their own students within three months.
-        </p>
-        <div class="callout teal">
-          <strong>Registered learners</strong> will also see their own module
-          progress and certification status here after signing in.
-        </div>
-      </div>
+    <div class="sec-head"><div><p class="eye cap">Questions</p><h2>Frequently asked questions</h2></div><p class="note">Can't find your answer? Email <a href="mailto:helpdesk.aireadyasean@smartct.org">helpdesk.aireadyasean@smartct.org</a></p></div>
+    <div class="label faq">
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>Who can join?</summary><p>K–12 teachers, college students and college faculty in the Philippines. Not one of these? Try <a href="https://www.aiclassasean.org/">AI Class ASEAN</a>, the programme's online course.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>Which course is right for me?</summary><p>Fill in the sentence at the top of the page, or <a href="#courses">see the four courses</a>. Teachers and faculty each have one course. Students choose between the Gemini Track and, if you're in STEM, the DeepMind Track.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>Do I have to pay to join?</summary><p>No. You don't need to pay anything to join a course or take your exam or skills challenge.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>Can I join online?</summary><p>Yes. Choose "I'd rather join online" at the top of the page, or see the online sessions in the <a href="#sessions">schedule</a>.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>Do I need a computer and internet?</summary><p>Yes. You need access to a computer and the internet.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>What if I can't finish the modules before my session?</summary><p>Don't worry. Your Master Trainer will review everything with you during the session.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>I'm not registered on the AVPN platform yet.</summary><p>Don't worry. We'll walk you through it at the start of the session.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>What if I don't pass?</summary><p>Gemini courses: you can retake the exam after 8 days. DeepMind courses: you can retry the lab.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>When do I get my certificate of completion?</summary><p>A few days after your session. Watch for our message, answer the 2-minute survey, then download your certificate.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>K–12 teachers: what is the sharing report?</summary><p>Within 30–45 days of your session, teach AI basics to your students. Then send us the date, class, number of students and a photo.</p></details>
+      <details class="qa"><summary><span class="plus" aria-hidden="true"></span>Who do I contact?</summary><p>Email us at <a href="mailto:helpdesk.aireadyasean@smartct.org">helpdesk.aireadyasean@smartct.org</a>.</p></details>
     </div>
   </div>
 </section>
 
+<section class="sec about" id="about">
+  <svg class="selvedge" data-selvedge></svg>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eye cap">About</p><h2>About the programme</h2></div></div>
+    <p>AI Ready ASEAN Powered by AI Opportunity Fund: Asia-Pacific is a regional initiative led by the ASEAN Foundation in collaboration with AVPN, with support from Google.org and the Asian Development Bank.</p>
+    <p>Building on the achievements of AI Ready ASEAN, the programme strengthens AI readiness across ASEAN's education sector by equipping K–12 teachers, tertiary students, and faculty members with practical and responsible AI skills.</p>
+    <p>Running until the end of 2028, the programme focuses on locally adapted curricula, applied AI training, education system collaboration, and regional and national convenings. Through its multiplier effect, the programme aims to extend AI learning to more than 1.7 million learners across ASEAN, contributing to a more inclusive, responsible, and AI-ready region.</p>
+    <p><a href="https://aseanfoundation.org/programme/ai_ready_asean/">More about the regional programme →</a></p>
+  </div>
+</section>
 </main>
 
-<div class="partner-bar">
-  <div class="wrap">
-    <span class="pb-group"><small>Supported by:</small>
-      <span class="logo-text">Google.org</span></span>
-    <span class="pb-group"><small>Organised by:</small>
-      <span class="logo-text">ASEAN Foundation</span>
-      <span class="logo-text">AVPN</span></span>
-    <span class="pb-group"><small>Implemented in the Philippines by:</small>
-      <a href="https://smartct.org/" target="_blank" rel="noopener" style="text-decoration:none"><span class="logo-text">SmartCT</span></a></span>
-  </div>
-</div>
-
-<div class="geo-band" role="presentation">
-  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div>
-      <h4>AI Ready Pilipinas</h4>
-      <p>The Philippine implementation of AI Ready ASEAN, part of the
-         AI Opportunity Fund 3.0 — free, certifiable AI skills for Filipino
-         teachers, students, and faculty, September 2026 to July 2028.</p>
+<footer>
+  <div class="fbands" id="fbands" aria-hidden="true"></div>
+  <div class="wrap fwrap">
+    <div class="lockup flogos"><a href="https://smartct.org/"><img class="s" src="assets/logo-smartct.png" alt="SmartCT"></a><span class="dv" aria-hidden="true"></span><img class="b" src="assets/logo-air-horizontal.svg" alt="AI Ready ASEAN Powered by AI Opportunity Fund: Asia-Pacific"></div>
+    <div class="ftext">
+      <p class="ack">This initiative is part of AI Ready ASEAN Powered by AI Opportunity Fund: Asia-Pacific, led by the ASEAN Foundation in collaboration with AVPN, with support from Google.org and the Asian Development Bank.</p>
+      <p class="impl">Implemented in the Philippines by <a href="https://smartct.org/">SmartCT</a>.</p>
     </div>
-    <div>
-      <h4>Quick links</h4>
-      <p>
-        <a href="#" title="Placeholder">AI Opportunity Fund Gateway</a><br>
-        <a href="https://edu.google.com/" target="_blank" rel="noopener">Google for Education</a><br>
-        <a href="https://deepmind.google/" target="_blank" rel="noopener">Google DeepMind: AI Research Foundations</a><br>
-        <a href="https://smartct.org/" target="_blank" rel="noopener">SmartCT</a>
-      </p>
+    <div class="fbottom">
+      <div class="colo">
+        <details class="credits"><summary><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9.1" y="8.6" width="1.8" height="6" fill="currentColor"/><circle cx="10" cy="5.9" r="1.15" fill="currentColor"/></svg><span class="sr">Map credits</span></summary>
+          <p>Map: NAMRIA and PSA via OCHA COD-AB (CC BY-IGO). PSGC 3Q 2026.</p></details>
+        <p>#AIReadyASEAN · #BeASEAN</p>
+      </div>
+      <img class="fack" src="assets/logo-collaboration.svg" alt="An initiative led by the ASEAN Foundation, in collaboration with AVPN, with support from Google.org and ADB">
     </div>
-    <div>
-      <h4>Contact</h4>
-      <p>SmartCT Programme Team<br>
-        Partner schools and HEIs: reach your Regional Coordinator through the
-        official programme channels.</p>
-    </div>
-    <p class="fine">
-      AI Ready ASEAN is part of the AI Opportunity Fund 3.0, organised by the
-      <a href="https://www.aseanfoundation.org/" target="_blank" rel="noopener">ASEAN Foundation</a>
-      with <a href="https://avpn.asia/" target="_blank" rel="noopener">AVPN</a>, supported by
-      <a href="https://www.google.org/" target="_blank" rel="noopener">Google.org</a>.
-      Local implementation in the Philippines is managed by
-      <a href="https://smartct.org/" target="_blank" rel="noopener">SmartCT</a>.
-    </p>
   </div>
 </footer>
 
+<script>
+(function(){
+const D={"updated":"2026-12-13","geo":[{"code":"0102800000","name":"Ilocos Norte","reg":"01","bb":[213.0,159.1,245.1,210.8],"c":[229.1,184.9]},{"code":"0102900000","name":"Ilocos Sur","reg":"01","bb":[208.0,203.8,235.5,277.8],"c":[221.8,240.8]},{"code":"0103300000","name":"La Union","reg":"01","bb":[205.2,262.7,221.0,305.7],"c":[213.1,284.2]},{"code":"0105500000","name":"Pangasinan","reg":"01","bb":[173.1,292.5,241.9,340.9],"c":[207.5,317.7]},{"code":"1001300000","name":"Bukidnon","reg":"10","bb":[451.8,761.5,507.1,833.9],"c":[479.5,797.7]},{"code":"1001800000","name":"Camiguin","reg":"10","bb":[459.8,722.6,469.9,733.3],"c":[464.9,728.0]},{"code":"1003500000","name":"Lanao del Norte","reg":"10","bb":[400.4,778.1,455.8,816.2],"c":[428.1,797.2]},{"code":"1004200000","name":"Misamis Occidental","reg":"10","bb":[396.4,757.9,414.9,796.7],"c":[405.6,777.3]},{"code":"1004300000","name":"Misamis Oriental","reg":"10","bb":[437.1,732.4,496.7,788.4],"c":[466.9,760.4]},{"code":"1102300000","name":"Davao del Norte","reg":"11","bb":[499.4,797.8,536.4,864.4],"c":[517.9,821.2]},{"code":"1102400000","name":"Davao del Sur","reg":"11","bb":[484.0,824.1,521.2,892.1],"c":[502.6,858.1]},{"code":"1102500000","name":"Davao Oriental","reg":"11","bb":[536.7,797.9,575.1,898.0],"c":[555.9,848.0]},{"code":"1108200000","name":"Davao de Oro","reg":"11","bb":[519.9,798.0,557.8,853.6],"c":[538.8,825.8]},{"code":"1108600000","name":"Davao Occidental","reg":"11","bb":[499.9,882.4,523.2,956.0],"c":[511.6,913.5]},{"code":"1204700000","name":"Cotabato","reg":"12","bb":[444.0,819.7,498.4,874.3],"c":[471.2,847.0]},{"code":"1206300000","name":"South Cotabato","reg":"12","bb":[446.4,878.1,496.4,920.7],"c":[471.4,899.4]},{"code":"1206500000","name":"Sultan Kudarat","reg":"12","bb":[423.6,864.7,487.5,911.2],"c":[455.6,888.0]},{"code":"1208000000","name":"Sarangani","reg":"12","bb":[443.9,885.7,512.9,943.9],"c":[499.3,914.8]},{"code":"1300000000","name":"Metro Manila (NCR)","reg":"13","bb":[241.0,390.9,254.4,416.9],"c":[250.2,398.7]},{"code":"1400100000","name":"Abra","reg":"14","bb":[215.3,199.6,253.4,248.7],"c":[234.4,224.1]},{"code":"1401100000","name":"Benguet","reg":"14","bb":[213.9,262.4,242.4,307.1],"c":[228.2,284.8]},{"code":"1402700000","name":"Ifugao","reg":"14","bb":[240.2,253.3,280.0,283.9],"c":[260.1,268.6]},{"code":"1403200000","name":"Kalinga","reg":"14","bb":[241.3,216.4,284.5,247.9],"c":[262.9,232.2]},{"code":"1404400000","name":"Mountain Province","reg":"14","bb":[232.9,240.4,279.8,268.7],"c":[256.4,254.6]},{"code":"1408100000","name":"Apayao","reg":"14","bb":[241.6,165.4,275.2,219.8],"c":[258.4,192.6]},{"code":"1600200000","name":"Agusan del Norte","reg":"16","bb":[493.5,710.0,526.3,756.1],"c":[509.9,733.0]},{"code":"1600300000","name":"Agusan del Sur","reg":"16","bb":[491.2,724.2,555.0,802.1],"c":[523.1,763.2]},{"code":"1606700000","name":"Surigao del Norte","reg":"16","bb":[504.3,674.3,549.6,718.4],"c":[518.7,703.5]},{"code":"1606800000","name":"Surigao del Sur","reg":"16","bb":[525.0,708.2,566.7,802.9],"c":[545.9,755.5]},{"code":"1608500000","name":"Dinagat Islands","reg":"16","bb":[508.4,649.7,522.7,686.8],"c":[516.0,668.2]},{"code":"1704000000","name":"Marinduque","reg":"17","bb":[294.1,463.7,314.0,486.1],"c":[304.1,474.9]},{"code":"1705100000","name":"Occidental Mindoro","reg":"17","bb":[188.9,444.2,261.8,548.8],"c":[233.6,505.8]},{"code":"1705200000","name":"Oriental Mindoro","reg":"17","bb":[234.8,466.4,279.2,545.5],"c":[257.0,505.9]},{"code":"1705300000","name":"Palawan","reg":"17","bb":[8.3,538.2,251.2,809.8],"c":[96.5,685.5]},{"code":"1705900000","name":"Romblon","reg":"17","bb":[286.6,500.3,346.1,556.0],"c":[307.6,534.4]},{"code":"1804500000","name":"Negros Occidental","reg":"18","bb":[327.5,617.8,397.2,711.4],"c":[362.4,664.6]},{"code":"1804600000","name":"Negros Oriental","reg":"18","bb":[339.7,651.6,383.6,735.7],"c":[361.6,693.7]},{"code":"1806100000","name":"Siquijor","reg":"18","bb":[390.6,719.9,405.1,732.2],"c":[397.9,726.0]},{"code":"1900700000","name":"Basilan","reg":"19","bb":[280.8,873.1,324.4,900.7],"c":[308.8,883.3]},{"code":"1903600000","name":"Lanao del Sur","reg":"19","bb":[413.8,788.3,471.0,833.3],"c":[442.4,810.8]},{"code":"1907000000","name":"Tawi-Tawi","reg":"19","bb":[94.8,855.1,209.3,998.9],"c":[189.8,966.2]},{"code":"1908700000","name":"Maguindanao del Norte","reg":"19","bb":[419.8,819.7,453.5,873.5],"c":[436.6,846.6]},{"code":"1908800000","name":"Maguindanao del Sur","reg":"19","bb":[429.8,847.0,481.7,881.9],"c":[455.8,864.5]},{"code":"1999900000","name":"Special Geographic Area","reg":"19","bb":[442.5,832.6,476.0,861.2],"c":[459.2,855.8]},{"code":"0200900000","name":"Batanes","reg":"02","bb":[292.4,27.8,307.3,62.4],"c":[295.2,32.2]},{"code":"0201500000","name":"Cagayan","reg":"02","bb":[244.1,103.6,325.0,228.0],"c":[284.6,194.2]},{"code":"0203100000","name":"Isabela","reg":"02","bb":[265.6,222.9,335.7,294.4],"c":[300.6,258.6]},{"code":"0205000000","name":"Nueva Vizcaya","reg":"02","bb":[232.9,272.8,277.1,332.8],"c":[255.0,302.8]},{"code":"0205700000","name":"Quirino","reg":"02","bb":[263.3,279.5,308.6,322.4],"c":[286.0,300.9]},{"code":"0300800000","name":"Bataan","reg":"03","bb":[202.4,382.7,223.5,412.7],"c":[212.9,397.7]},{"code":"0301400000","name":"Bulacan","reg":"03","bb":[228.1,361.7,266.9,396.7],"c":[247.5,379.2]},{"code":"0304900000","name":"Nueva Ecija","reg":"03","bb":[223.9,309.7,268.7,367.4],"c":[246.3,338.5]},{"code":"0305400000","name":"Pampanga","reg":"03","bb":[208.7,361.3,243.4,391.9],"c":[226.1,376.6]},{"code":"0306900000","name":"Tarlac","reg":"03","bb":[197.5,326.3,232.5,368.0],"c":[215.0,347.1]},{"code":"0307100000","name":"Zambales","reg":"03","bb":[180.1,325.6,214.9,393.7],"c":[197.5,359.6]},{"code":"0307700000","name":"Aurora","reg":"03","bb":[263.2,287.5,318.9,378.2],"c":[291.0,332.9]},{"code":"0401000000","name":"Batangas","reg":"04","bb":[221.8,424.8,274.0,466.2],"c":[247.9,443.5]},{"code":"0402100000","name":"Cavite","reg":"04","bb":[224.1,409.5,250.1,433.5],"c":[237.1,421.5]},{"code":"0403400000","name":"Laguna","reg":"04","bb":[246.9,402.3,283.8,440.2],"c":[265.4,421.2]},{"code":"0405600000","name":"Quezon","reg":"04","bb":[260.4,365.0,351.7,488.3],"c":[306.0,426.6]},{"code":"0405800000","name":"Rizal","reg":"04","bb":[252.1,387.9,273.0,420.8],"c":[262.6,404.4]},{"code":"0500500000","name":"Albay","reg":"05","bb":[380.4,466.6,435.4,498.8],"c":[399.4,482.7]},{"code":"0501600000","name":"Camarines Norte","reg":"05","bb":[322.9,408.4,369.4,447.7],"c":[346.1,432.5]},{"code":"0501700000","name":"Camarines Sur","reg":"05","bb":[337.6,433.6,421.1,482.5],"c":[379.4,458.1]},{"code":"0502000000","name":"Catanduanes","reg":"05","bb":[424.0,432.0,447.0,466.9],"c":[435.5,449.4]},{"code":"0504100000","name":"Masbate","reg":"05","bb":[359.7,488.6,426.8,574.7],"c":[399.6,548.4]},{"code":"0506200000","name":"Sorsogon","reg":"05","bb":[392.2,490.7,434.2,526.0],"c":[413.2,508.4]},{"code":"0600400000","name":"Aklan","reg":"06","bb":[296.0,561.7,339.0,599.3],"c":[317.5,580.5]},{"code":"0600600000","name":"Antique","reg":"06","bb":[266.7,550.6,324.2,653.2],"c":[310.1,610.8]},{"code":"0601900000","name":"Capiz","reg":"06","bb":[316.9,581.3,369.6,610.0],"c":[343.2,595.6]},{"code":"0603000000","name":"Iloilo","reg":"06","bb":[305.9,582.5,380.0,650.0],"c":[339.6,616.2]},{"code":"0607900000","name":"Guimaras","reg":"06","bb":[333.1,632.8,347.8,653.7],"c":[340.5,643.2]},{"code":"0701200000","name":"Bohol","reg":"07","bb":[407.8,665.6,458.7,705.3],"c":[433.6,685.2]},{"code":"0702200000","name":"Cebu","reg":"07","bb":[381.2,597.1,455.7,713.2],"c":[403.9,657.2]},{"code":"0802600000","name":"Eastern Samar","reg":"08","bb":[488.6,537.0,529.7,636.7],"c":[507.2,577.0]},{"code":"0803700000","name":"Leyte","reg":"08","bb":[439.3,584.2,491.5,666.8],"c":[465.4,625.5]},{"code":"0804800000","name":"Northern Samar","reg":"08","bb":[430.4,516.4,500.2,549.7],"c":[469.1,536.4]},{"code":"0806000000","name":"Samar","reg":"08","bb":[431.5,537.5,499.4,612.8],"c":[471.4,575.1]},{"code":"0806400000","name":"Southern Leyte","reg":"08","bb":[466.8,641.9,498.8,683.2],"c":[481.9,659.1]},{"code":"0807800000","name":"Biliran","reg":"08","bb":[439.8,569.0,458.7,590.2],"c":[450.5,582.9]},{"code":"0906600000","name":"Sulu","reg":"09","bb":[212.3,891.8,299.9,950.7],"c":[255.2,919.5]},{"code":"0907200000","name":"Zamboanga del Norte","reg":"09","bb":[299.9,754.3,397.1,849.6],"c":[348.5,802.0]},{"code":"0907300000","name":"Zamboanga del Sur","reg":"09","bb":[299.2,781.8,402.8,864.7],"c":[380.8,809.1]},{"code":"0908300000","name":"Zamboanga Sibugay","reg":"09","bb":[320.4,800.8,370.2,841.4],"c":[345.3,816.1]},{"code":"0990100000","name":"City of Isabela (Not a Province)","reg":"09","bb":[300.2,872.7,308.2,884.3],"c":[304.2,878.8]}],"sessions":[],"online":[],"S":7.0,"cells":{"0200900000":[42,4,42,8],"0201500000":[38,16,39,16,42,20,35,23,36,23,37,24,38,24,45,24,39,25,40,25,44,25,45,25,39,26,40,26,41,26,42,26,43,26,44,26,45,26,39,27,40,27,41,27,42,27,43,27,44,27,38,28,39,28,40,28,41,28,42,28,43,28,44,28,38,29,39,29,40,29,41,29,42,29,43,29,44,29,39,30,40,30,41,30,42,30,43,30,44,30,39,31,40,31,41,31,42,31,43,31,44,31],"0102800000":[33,23,34,23,32,24,33,24,34,24,32,25,33,25,34,25,31,26,32,26,33,26,34,26,31,27,32,27,33,27,34,27,31,28,32,28,33,28,34,28,31,29,32,29],"1408100000":[35,24,36,24,35,25,36,25,37,25,38,25,35,26,36,26,37,26,38,26,35,27,36,27,37,27,38,27,35,28,36,28,37,28,35,29,36,29,37,29,36,30,37,30,38,30],"1400100000":[33,29,34,29,31,30,32,30,33,30,34,30,35,30,31,31,32,31,33,31,34,31,35,31,31,32,32,32,33,32,34,32,31,33,32,33,33,33,34,33,32,34,33,34,34,34],"0102900000":[30,30,30,31,30,32,30,34,31,34,30,35,31,35,32,35,33,35,31,36,32,36,30,37,31,37,32,37,31,38,31,39],"1403200000":[36,31,37,31,38,31,35,32,36,32,37,32,38,32,39,32,40,32,35,33,36,33,37,33,38,33,39,33,35,34,36,34,37,34,38,34],"0203100000":[41,32,42,32,43,32,44,32,40,33,41,33,42,33,43,33,44,33,45,33,40,34,41,34,42,34,43,34,44,34,45,34,46,34,40,35,41,35,42,35,43,35,44,35,45,35,46,35,40,36,41,36,42,36,43,36,44,36,45,36,46,36,47,36,40,37,41,37,42,37,43,37,44,37,45,37,46,37,39,38,40,38,41,38,42,38,43,38,44,38,45,38,46,38,38,39,39,39,40,39,41,39,42,39,43,39,44,39,45,39,46,39,40,40,41,40,42,40,43,40,44,40,45,40,41,41,42,41],"1404400000":[39,34,34,35,35,35,36,35,37,35,38,35,39,35,33,36,34,36,35,36,36,36,37,36,33,37,34,37],"1402700000":[38,36,39,36,35,37,36,37,37,37,38,37,39,37,34,38,35,38,36,38,37,38,38,38,34,39,35,39,36,39,37,39],"0103300000":[30,38,30,39,29,40,30,40,30,41,30,42,30,43],"1401100000":[32,38,33,38,32,39,33,39,31,40,32,40,33,40,31,41,32,41,33,41,31,42,32,42,33,42,31,43,32,43],"0205000000":[34,40,35,40,36,40,37,40,38,40,34,41,35,41,36,41,37,41,34,42,35,42,36,42,37,42,38,42,39,42,33,43,34,43,35,43,36,43,37,43,38,43,36,44,37,44,37,45,37,46,38,46],"0205700000":[39,40,38,41,39,41,40,41,43,41,40,42,41,42,42,42,39,43,40,43,41,43,38,44,39,44,40,44,38,45,39,45],"0307700000":[44,41,43,42,44,42,42,43,43,43,41,44,40,45,39,46,38,47,39,47,38,48,39,48,38,49,38,50,38,52],"0105500000":[25,42,25,43,26,43,25,44,26,44,27,44,30,44,31,44,32,44,33,44,25,45,26,45,27,45,28,45,29,45,30,45,31,45,32,45,33,45,26,46,27,46,28,46,29,46,30,46,31,46,32,46,33,46,28,47,29,47,30,47],"0304900000":[34,44,35,44,34,45,35,45,36,45,34,46,35,46,36,46,32,47,33,47,34,47,35,47,36,47,37,47,32,48,33,48,34,48,35,48,36,48,37,48,33,49,34,49,35,49,36,49,37,49,33,50,34,50,35,50,36,50,37,50,33,51,34,51,35,51,36,51,37,51],"0307100000":[26,47,27,47,26,48,27,48,28,48,26,49,27,49,26,50,27,50,27,51,28,51,27,52,28,52,29,52,27,53,28,53,29,53,27,54,28,54,29,54,30,54,28,55,29,55],"0306900000":[31,47,29,48,30,48,31,48,28,49,29,49,30,49,31,49,32,49,28,50,29,50,30,50,31,50,32,50,29,51,30,51,31,51,32,51],"0305400000":[30,52,31,52,32,52,33,52,34,52,30,53,31,53,32,53,33,53,31,54,32,54,33,54,31,55,32,55],"0301400000":[35,52,36,52,37,52,34,53,35,53,36,53,37,53,34,54,35,54,36,54,37,54,33,55,34,55,35,55,36,55],"0405600000":[38,53,38,54,39,54,42,54,43,54,38,55,39,55,43,55,44,55,38,56,39,56,40,56,43,56,46,56,39,57,40,58,40,59,40,60,41,60,40,61,41,61,43,61,45,61,47,61,38,62,39,62,40,62,41,62,42,62,46,62,47,62,48,62,49,62,37,63,38,63,39,63,41,63,42,63,43,63,44,63,45,63,46,63,44,64,45,64,46,64,47,64,45,65,46,65,47,65,47,66,48,67,48,68,48,69],"0300800000":[30,55,29,56,30,56,30,57,31,57,30,58,31,58],"0405800000":[37,55,36,56,37,56,36,57,37,57,38,57],"1300000000":[34,56,35,56,35,57,35,58],"0403400000":[38,58,39,58,35,59,38,59,39,59,36,60,38,60,39,60,37,61,38,61,39,61,37,62],"0501600000":[51,58,47,60,48,60,49,60,50,60,48,61,49,61,50,61,51,61,50,62,51,62,52,63],"0402100000":[33,59,34,59,32,60,33,60,34,60,35,60,33,61,34,61],"0401000000":[32,61,35,61,36,61,32,62,33,62,34,62,35,62,36,62,32,63,34,63,35,63,36,63,35,64,36,64,37,64,38,64,36,65,37,65],"0501700000":[54,62,49,63,50,63,51,63,54,63,55,63,56,63,50,64,51,64,54,64,55,64,56,64,57,64,58,64,59,64,51,65,52,65,53,65,54,65,55,65,56,65,52,66,53,66,54,66,55,66,56,66,54,67,55,67,56,67,54,68],"0502000000":[62,62,62,63,63,63,61,64,62,64,63,64,61,65,62,65],"1705100000":[28,64,29,67,31,67,32,67,33,67,31,68,32,68,33,68,32,69,33,69,34,69,33,70,34,70,35,70,36,70,33,71,34,71,35,71,36,71,33,72,34,72,35,72,36,72,34,73,35,73,36,73,35,74,36,74,35,75,36,75,35,76,36,76,36,77],"1704000000":[42,66,42,67,43,67,44,67,42,68,43,68],"1705200000":[34,67,34,68,35,68,36,68,37,68,35,69,36,69,37,69,38,69,37,70,38,70,39,70,37,71,38,71,37,72,38,72,37,73,38,73,39,73,37,74,38,74,39,74,37,75,38,75,37,76,38,76],"0500500000":[57,67,55,68,56,68,57,68,58,68,59,68,55,69,56,69,57,69,61,69,54,70,55,70,56,70,57,70,59,70],"0504100000":[52,70,57,74,54,75,55,75,54,76,55,76,56,76,58,76,54,77,55,77,56,77,57,77,54,78,57,78,58,78,59,78,58,79,59,79,59,80,60,80,60,81],"0506200000":[61,70,56,71,57,71,58,71,61,71,59,72,60,72,61,72,59,73,60,73,60,74],"1705900000":[44,74,44,75,48,75,43,76,48,76,43,78],"0804800000":[63,74,63,75,64,75,65,75,66,75,67,75,68,75,69,75,70,75,63,76,64,76,65,76,66,76,67,76,68,76,69,76,70,76,65,77,67,77,68,77],"1705300000":[26,77,26,78,27,78,27,79,28,79,29,79,26,80,26,81,26,82,25,84,22,85,21,86,22,86,22,87,21,88,22,88,20,89,22,89,35,89,21,90,22,90,21,91,22,91,23,91,25,91,21,92,22,92,23,92,25,92,18,93,20,93,21,93,22,93,18,94,19,94,20,94,17,95,18,95,19,95,16,96,17,96,18,96,19,96,15,97,15,98,16,98,14,99,15,99,13,100,14,100,15,100,12,101,13,101,14,101,11,102,12,102,13,102,9,103,10,103,11,103,12,103,8,104,9,104,10,104,7,105,8,105,9,105,10,105,6,106,7,106,8,106,9,106,5,107,6,107,7,107,4,108,5,108,4,109,5,109,3,110,3,111,4,111,1,114],"0806000000":[63,77,64,77,66,77,69,77,64,78,65,78,66,78,67,78,68,78,69,78,66,79,67,79,68,79,69,79,67,80,68,80,69,80,70,80,68,81,69,81,70,81,66,82,67,82,69,82,70,82,68,83,69,83,68,84,69,84,70,84,69,85,70,85,70,86],"0802600000":[70,77,71,77,72,77,70,78,71,78,72,78,70,79,71,79,72,79,71,80,71,81,72,81,71,82,72,82,70,83,71,83,72,83,71,84,72,84,71,85,72,85,73,85,71,86,72,86,75,88,74,90],"0600600000":[38,79,43,81,44,82,44,83,44,84,44,85,44,86,44,87,45,87,44,88,45,88,43,89,44,89,45,89,43,90,44,90,43,91,43,92],"0600400000":[43,80,42,81,44,81,45,81,45,82,46,82,45,83,46,83,45,84,46,84,45,85],"0807800000":[63,82,64,82,64,83],"0601900000":[49,83,50,83,47,84,48,84,49,84,50,84,51,84,46,85,47,85,48,85,49,85,50,85,45,86,47,86,50,86],"0603000000":[52,84,51,85,52,85,46,86,48,86,49,86,51,86,52,86,53,86,46,87,47,87,48,87,49,87,50,87,51,87,46,88,47,88,48,88,49,88,46,89,47,89,48,89,49,89,45,90,46,90,47,90,48,90,44,91],"0803700000":[63,84,63,85,64,85,66,85,67,85,64,86,65,86,66,86,67,86,68,86,64,87,65,87,66,87,67,87,68,87,64,88,66,88,67,88,68,88,66,89,67,89,68,89,67,90,68,90,67,91,68,91,69,91,67,92,68,92,66,93,67,93,67,94],"0702200000":[59,85,60,86,60,88,59,89,60,89,59,90,58,91,59,91,60,91,63,91,58,92,59,92,60,92,57,93,58,93,59,93,57,94,58,94,56,95,57,95,55,96,56,96,55,97,56,97,55,98,56,98,55,99,55,100,54,101],"1804500000":[53,88,52,89,53,89,54,89,55,89,52,90,53,90,54,90,55,90,51,91,52,91,53,91,54,91,55,91,50,92,51,92,52,92,53,92,54,92,55,92,51,93,52,93,51,94,52,94,53,94,51,95,52,95,50,96,51,96,47,97,48,97,49,97,50,97,51,97,47,98,48,98,49,98,50,98,47,99,48,99,49,99,48,100,48,101],"0607900000":[48,91,49,91,48,92],"0806400000":[69,92,68,93,69,93,70,93,68,94,69,94,70,94,67,95,68,95,70,96],"1804600000":[53,93,54,93,54,94,53,95,52,96,53,96,52,97,51,98,52,98,50,99,51,99,52,99,49,100,50,100,51,100,52,100,49,101,50,101,51,101,52,101,53,101,51,102,52,102,53,102,54,102,51,103,52,103,53,103,51,104,52,104,53,104],"1608500000":[73,94,73,95,74,96],"0701200000":[62,95,61,96,62,96,63,96,64,96,60,97,61,97,62,97,63,97,64,97,59,98,60,98,61,98,62,98,63,98,64,98,59,99,60,99,61,99,62,99,63,99,58,100],"1606700000":[77,96,77,97,72,98,77,98,72,99,73,99,76,99,72,100,73,100,74,100,74,101,75,101],"1600200000":[73,101,73,102,74,102,73,103,74,103,73,104,74,104,73,105,74,105,71,106,72,106,73,106,71,107,72,107,73,107],"1606800000":[76,101,75,102,76,102,75,103,76,103,77,103,78,103,76,104,77,104,76,105,77,105,78,105,76,106,77,106,78,106,79,106,77,107,78,107,77,108,77,109,78,109,79,109,78,110,79,110,79,111,79,112,80,112,79,113,80,113],"1806100000":[56,103,57,103],"1001800000":[66,103,66,104],"1600300000":[75,104,75,105,74,106,75,106,74,107,75,107,76,107,71,108,72,108,73,108,74,108,75,108,76,108,71,109,72,109,73,109,74,109,75,109,76,109,71,110,72,110,73,110,74,110,75,110,76,110,77,110,72,111,73,111,74,111,75,111,76,111,77,111,78,111,72,112,73,112,74,112,75,112,76,112,77,112,78,112,72,113,73,113,74,113,75,113,76,113,77,113,78,113,77,114],"1004300000":[67,105,70,105,67,106,68,106,70,106,67,107,68,107,69,107,70,107,67,108,68,108,69,108,70,108,63,109,64,109,63,110,64,110,65,110,64,111],"0907200000":[55,108,53,109,55,109,56,109,52,110,53,110,54,110,55,110,56,110,52,111,53,111,54,111,55,111,56,111,52,112,53,112,47,113,48,113,49,113,50,113,51,113,52,113,46,114,47,114,48,114,49,114,51,114,45,115,46,115,45,116,45,117,44,118,45,118,44,119,43,120,44,120],"1004200000":[57,109,58,109,57,110,58,110,57,111,58,111,57,112,58,112,57,113],"1001300000":[67,109,68,109,69,109,70,109,66,110,67,110,68,110,69,110,70,110,65,111,66,111,67,111,68,111,69,111,70,111,71,111,65,112,66,112,67,112,68,112,69,112,70,112,71,112,65,113,66,113,67,113,68,113,69,113,70,113,71,113,65,114,66,114,67,114,68,114,69,114,70,114,71,114,66,115,67,115,68,115,69,115,70,115,71,115,67,116,68,116,69,116,70,116,71,116,67,117,68,117,69,117,70,117,67,118,68,118,69,118],"1003500000":[63,111,60,112,61,112,62,112,63,112,64,112,59,113,60,113,61,113,62,113,57,114,58,114,59,114,57,115,58,115,59,115,60,115],"0907300000":[54,112,55,112,56,112,53,113,54,113,55,113,56,113,52,114,53,114,54,114,55,114,56,114,52,115,53,115,54,115,55,115,53,116,54,116,55,116,54,117,53,118,54,118,45,119,46,119,45,120,43,121,44,121,45,121,43,122,44,122,44,123],"1903600000":[63,113,64,113,60,114,61,114,62,114,63,114,64,114,61,115,62,115,63,115,64,115,65,115,59,116,60,116,61,116,62,116,63,116,64,116,65,116,66,116,61,117,62,117,66,117,61,118],"0908300000":[50,114,47,115,48,115,49,115,50,115,51,115,46,116,47,116,50,116,51,116,52,116,46,117,50,117,51,117,46,118,50,118,50,119],"1102300000":[72,114,73,114,72,115,73,115,74,115,72,116,73,116,74,116,71,117,72,117,73,117,74,117,75,117,73,118,74,118,75,118,73,119,74,119,73,120,74,121],"1108200000":[74,114,75,114,76,114,75,115,76,115,77,115,78,115,75,116,76,116,77,116,78,116,76,117,77,117,78,117,76,118,77,118,78,118,79,118,76,119,77,119,78,119,79,119,76,120,77,120,78,120,79,120,76,121],"1102500000":[78,114,79,114,79,115,80,115,79,116,80,116,81,116,79,117,80,117,81,117,80,118,81,118,80,119,81,119,80,120,81,120,77,121,78,121,79,121,80,121,77,122,78,122,79,122,80,122,77,123,78,123,79,123,78,124,78,125,78,126,78,127],"1908700000":[63,117,64,117,62,118,63,118,63,119,62,120,61,121,62,121,63,121,60,122,61,122,62,122,63,122,60,123],"1204700000":[65,117,64,118,65,118,66,118,70,118,64,119,65,119,66,119,67,119,68,119,69,119,70,119,63,120,64,120,65,120,66,120,68,120,69,120,70,120,65,121,66,121,67,121,68,121,69,121,70,121,67,122,68,122,69,122,70,122,67,123,68,123,69,123,68,124],"1102400000":[71,118,72,118,71,119,72,119,71,120,72,120,71,121,72,121,73,121,71,122,72,122,70,123,71,123,72,123,69,124,70,124,71,124,69,125,70,125,71,125,70,126,71,126],"1999900000":[67,120,64,121,65,122],"1908800000":[64,122,66,122,61,123,62,123,63,123,64,123,65,123,66,123,61,124,62,124,63,124,64,124,66,124,67,124,67,125],"1206500000":[65,124,61,125,62,125,63,125,64,125,65,125,68,125,61,126,62,126,63,126,64,126,65,126,67,126,69,126,61,127,62,127,63,127,64,127,65,127,61,128,62,128,63,128,62,129,63,129],"1900700000":[42,125,44,125,45,125,42,126,43,126,44,126,43,127],"0990100000":[43,125],"1206300000":[66,125,66,126,68,126,66,127,67,127,68,127,69,127,64,128,65,128,66,128,67,128,68,128,69,128,64,129,65,129,66,129,67,129,68,129,69,129,70,129,66,130,67,130,68,130,69,130],"1108600000":[72,126,72,127,73,127,73,128,73,129,74,129,73,130,74,130,73,131,73,132,72,133],"1208000000":[70,127,71,127,70,128,71,128,72,128,71,129,72,129,64,130,65,130,71,130,72,130,66,131,67,131,68,131,69,131,71,131,72,131,71,132,72,132,71,133,71,134],"0906600000":[31,128,35,130,36,130,34,131,35,131,36,131,37,131,38,131,36,132,34,133,33,135],"1907000000":[29,136,27,137,28,137,25,138,26,138,28,138,28,139,22,141,25,141]},"held":[],"stories":[]}, NS="http://www.w3.org/2000/svg";
+const FORM="https://forms.gle/tCfPVV6oTTMa7QvZ9"; // SmartCT pre-registration form
+const TC={teachers:"#EE402F",gemini:"#4285F4",deepmind:"#34A550",faculty:"#FFCE00"};
+const TRACKS=[
+ {k:"teachers",who:"K–12 teachers",short:"K–12 teachers",name:"AI Para sa mga Guro sa K12",meta:"8.5 hours · Gemini Certified Educator",p:"Use Gemini to plan lessons and teach, then take the Gemini Certified Educator exam.",role:"teacher"},
+ {k:"gemini",who:"College students",short:"Gemini Track",name:"AI Ready Iskolar, Gemini Track",meta:"10.5 hours · Gemini Certified Student",p:"Use Gemini in your studies and future work, then take the Gemini Certified Student exam.",role:"student",goal:"use"},
+ {k:"deepmind",who:"STEM and technical students",short:"DeepMind Track",name:"AI Ready Iskolar, DeepMind Track",meta:"11 hours · Google DeepMind skill badge",p:"Learn how language models work, then train your own small language model in a challenge lab.",role:"student",goal:"build"},
+ {k:"faculty",who:"Faculty",short:"Faculty",name:"AI Para sa Mananaliksik, DeepMind Track",meta:"11 hours · Google DeepMind skill badge",p:"Complete AI Research Foundations and its lab, and write an AI Action Plan for your teaching or research.",role:"faculty"}];
+const TR={}; TRACKS.forEach(t=>TR[t.k]=t);
+const K4=["teachers","gemini","deepmind","faculty"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const day=d=>{const p=d.split("-"); return {d:+p[2],m:MON[+p[1]-1]};};
+const fmt=n=>n.toLocaleString("en-GB");
+const byCode={}; D.geo.forEach(u=>byCode[u.code]=u);
+
+/* ===== the menu on small screens ===== */
+const mb=$("menu-btn"), menu=$("menu");
+function openMenu(v){ menu.classList.toggle("open",v); mb.setAttribute("aria-expanded",v); }
+mb.addEventListener("click",()=>openMenu(mb.getAttribute("aria-expanded")!=="true"));
+menu.addEventListener("click",e=>{ if(e.target.closest("a")) openMenu(false); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&mb.getAttribute("aria-expanded")==="true"){ openMenu(false); mb.focus(); } });
+document.addEventListener("click",e=>{ if(!e.target.closest("nav.links")) openMenu(false); });
+
+/* ===== the patterns: one per course, drawn as a grid of stitches (each cell is over or under) ===== */
+const PAT={
+ teachers:{n:12,col:["#FBF7E6","#EE402F","#293B56","#F4B4B5"],
+   f:(x,y)=>{ const d=Math.abs(x-5.5)+Math.abs(y-5.5); return d%4===0?2:(d%2?1:3); }},
+ gemini:{n:16,col:["#FBF7E6","#4285F4","#293B56","#C5E3F7"],
+   f:(x,y)=>{ const S=[0,0,1,1,1,1,0,2,2,0,1,1,1,1,0,3], a=S[x], b=S[y]; return a===b?a:((x+y)%2?a:b); }},
+ deepmind:{n:16,col:["#E4EABE","#34A550","#293B56","#B3C392"],
+   f:(x,y)=>{ const fx=x<8?x:15-x, fy=y<8?y:15-y, t=fx+fy; if(t===7||t===14) return 2; return Math.floor(t/2)%2?1:((x+y)%2?3:0); }},
+ faculty:{n:12,col:["#FBF7E6","#FFCE00","#293B56","#DE884E"],
+   f:(x,y)=>{ const yy=y%6; if(yy===0) return x%2?2:1; // a chain row, then rows of small inlaid diamonds, offset by half
+     const xx=(x+(y>=6?6:0))%12, d=Math.abs(xx-5.5)+Math.abs(yy-3); if(d<=1) return 2; if(d===1.5) return 3; if(d===2.5) return 1; if(d===3.5) return 3; return (x+y)%2?0:0; }}};
+// base pattern in units of one stitch; sized copies inherit it through href
+let defs="";
+K4.forEach(k=>{ const P=PAT[k]; let r="";
+  for(let y=0;y<P.n;y++) for(let x=0;x<P.n;x++){ const c=P.col[P.f(x,y)];
+    r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+    r+=(x+y)%2?`<rect x="${x+.3}" y="${y+.06}" width=".4" height=".88" fill="#fff" opacity=".16"/>`:`<rect x="${x+.06}" y="${y+.3}" width=".88" height=".4" fill="#000" opacity=".06"/>`; }
+  defs+=`<pattern id="p-${k}" width="${P.n}" height="${P.n}" patternUnits="userSpaceOnUse">${r}</pattern>`;
+  [2.5,4,6,10].forEach(s=>defs+=`<pattern id="p-${k}-${String(s).replace(".","_")}" href="#p-${k}" patternTransform="scale(${s})"/>`); });
+$("pdefs").innerHTML=defs;
+const pid=(k,s)=>`url(#p-${k}-${String(s).replace(".","_")})`;
+const swatch=(k,s,cls)=>`<svg class="${cls||""}" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" fill="${pid(k,s||2.5)}"/></svg>`;
+// selvedges: a plain weave of the four course colours on ink
+document.querySelectorAll("[data-selvedge]").forEach(sv=>{ sv.setAttribute("preserveAspectRatio","none"); sv.setAttribute("viewBox","0 0 1600 16"); sv.setAttribute("aria-hidden","true");
+  let h='<rect width="1600" height="16" fill="#293B56"/>'; const cs=["#EE402F","#FBF7E6","#4285F4","#FBF7E6","#34A550","#FBF7E6","#FFCE00","#FBF7E6"];
+  for(let i=0;i<200;i++){ h+=`<rect x="${i*8+1}" y="${i%2?1:5}" width="6" height="10" fill="${cs[i%8]}"/>`; } sv.innerHTML=h; });
+
+/* ===== the loom: four bands, one per course ===== */
+$("cloth").innerHTML=K4.map(k=>`<button type="button" class="band" data-k="${k}" aria-label="${TR[k].name}, for ${TR[k].who}">${swatch(k,10,"fill")}<span class="tag"><em>Your course</em><b>${TR[k].short==="Faculty"?"Faculty":TR[k].who}</b><span>${TR[k].name}</span></span></button>`).join("");
+$("cloth").querySelectorAll(".band").forEach(b=>b.addEventListener("click",()=>pickTrack(b.dataset.k)));
+function pickTrack(k,jump=true){ const t=TR[k]; roleEl.value=t.role; drawGoal(t.goal); update(); if(jump){ scrollTo({top:0}); setTimeout(()=>inEl.focus({preventScroll:true}),250); } }
+
+/* ===== the sentence ===== */
+const GOALS={teacher:[["teach","use AI to plan lessons and teach","teachers"]],
+  student:[["use","use AI in my studies","gemini"],["build","build my own AI model","deepmind"]],
+  faculty:[["research","use AI in my teaching and research","faculty"]],
+  other:[["basics","learn AI at my own pace",null]]};
+const roleEl=$("role"), goalSlot=$("goal-slot"), inEl=$("in"), FIT=$("fit");
+let place=null, sel=null, notFound=null, live=false;
+const goalEl=()=>$("goal");
+function drawGoal(keep){ const r=roleEl.value, g=GOALS[r];
+  if(!r){ goalSlot.innerHTML='<span class="slot ghost">get AI-ready</span>'; return; }
+  if(g.length===1){ goalSlot.innerHTML='<span class="slot fixed">'+g[0][1]+'</span>'; return; }
+  goalSlot.innerHTML='<label class="sr" for="goal">What you want to do</label><select id="goal" class="slot"><option value="">choose one</option>'+g.map(x=>'<option value="'+x[0]+'"'+(x[0]===keep?' selected':'')+'>'+x[1]+'</option>').join("")+'</select>';
+  goalEl().addEventListener("change",update); }
+function fitTrack(){ const r=roleEl.value; if(!r) return undefined; const g=GOALS[r]; if(g.length===1) return g[0][2];
+  const e=goalEl(), m=e&&g.find(x=>x[0]===e.value); return m?m[2]:undefined; }
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])/60*111.32;
+const km=d=>"about "+Math.max(10,Math.round(d/10)*10)+" km away";
+function nearFor(k,u){ return D.sessions.filter(s=>!k||s.tracks.includes(k)).map(s=>({s,d:s.prov===u.code?0:dist(u.c,[s.x,s.y])})).sort((a,b)=>a.d-b.d||(a.s.date<b.s.date?-1:1)); }
+const onlineFor=k=>D.online.filter(s=>!k||s.tracks.includes(k));
+function mrow(s,k){ const t=day(s.date); return '<li><span class="d">'+t.d+' '+t.m+'</span><span>'+(s.city?esc(s.city):"Online")+(k?' <span class="k">· '+k+'</span>':'')+'</span><a href="#register" data-sid="'+s.id+'">Pre-register →</a></li>'; }
+function renderFit(){ const r=roleEl.value, k=fitTrack(); let h="";
+  if(notFound) h+='<p class="msg">We couldn\'t find "'+esc(notFound)+'". Try your province name, or join online.</p>';
+  if(!r){ FIT.innerHTML=h; return; }
+  if(r==="other"){ FIT.innerHTML=h+`<p class="msg">Our sessions are for teachers, students and faculty. Try AI Class ASEAN, the programme's online course.</p><a class="btn" href="https://www.aiclassasean.org/">Go to AI Class ASEAN →</a>`; return; }
+  if(k===undefined){ FIT.innerHTML=h+`<p class="msg">Students have two courses. Choose what you want to do.</p>`; return; }
+  const t=TR[k]; h+='<div class="best"><span class="sw">'+swatch(k,4)+'</span><div><span class="cap" style="color:var(--muted)">Your course</span><b>'+t.name+'</b><span class="m">'+t.meta+' + certificate of completion</span></div></div>';
+  const on=onlineFor(k), none='<p class="msg">No sessions for this course yet. <a href="#register">Pre-register</a> and we\'ll email you when one opens.</p>';
+  if(place&&place!=="online"){ const m=nearFor(k,place), close=m.filter(o=>o.d<=150).slice(0,2);
+    if(close.length) h+='<ul class="mini">'+close.map(o=>mrow(o.s,o.d===0?"in your province":km(o.d))).join("")+(on[0]?mrow(on[0],"online"):"")+'</ul>';
+    else if(m.length||on.length) h+='<p class="msg">No session for this course near '+place.name+' yet'+(m.length?'; the nearest is in '+m[0].s.city:'')+'. '+(on.length?'Join online, or ':'')+'<a href="#register">ask us to tell you when one opens</a>.</p>'+(on[0]?'<ul class="mini">'+mrow(on[0],"online")+'</ul>':'');
+    else h+=none;
+  } else if(place==="online") h+=on.length?'<ul class="mini">'+on.map(s=>mrow(s,"online")).join("")+'</ul>':none;
+  else h+='<p class="msg">Add your province to see sessions near you.</p>';
+  h+='<div class="fit-go"><a class="btn" href="#register">Pre-register for this course →</a><a class="about-link" href="#course-preview">About this course ↓</a></div>';
+  FIT.innerHTML=h; }
+function update(){ const k=fitTrack(), c=k?TC[k]:"#00569D", other=roleEl.value==="other";
+  roleEl.classList.toggle("unset",!roleEl.value); roleEl.classList.toggle("on",!!roleEl.value); roleEl.style.setProperty("--c",c);
+  const gs=goalSlot.querySelector(".slot"); if(gs){ gs.classList.toggle("on",k!==undefined); gs.style.setProperty("--c",c); }
+  inEl.classList.toggle("on",!!place); inEl.style.setProperty("--c",c);
+  $("where-part").classList.toggle("hide",other); $("where-aids").classList.toggle("hide",other);
+  $("cloth").classList.toggle("pick",!!k); $("cloth").querySelectorAll(".band").forEach(b=>{ b.classList.toggle("on",b.dataset.k===k); b.setAttribute("aria-pressed",b.dataset.k===k); });
+  document.querySelectorAll(".track").forEach(t=>{ const on=t.dataset.k===k; t.classList.toggle("on",on); const b=t.querySelector(".choose"); if(b){ b.setAttribute("aria-pressed",on); b.textContent=on?"Chosen ✓":"Choose this course"; } });
+  if(typeof renderPreview==="function") renderPreview();
+  schedCourse=k||null; schedNear=true; all=false;
+  renderFit(); renderSessions(); syncURL(); }
+function setPlace(p,keep){ place=p; notFound=null; sel=(p&&p!=="online")?p:null; if(!keep) inEl.value=p==="online"?"online":(sel?sel.name:""); update(); }
+const places=D.geo.map(u=>[u.name,u.code]);
+D.sessions.forEach(s=>{ if(!places.some(p=>p[0]===s.city)) places.push([s.city,s.prov]); });
+places.push(["Manila","1300000000"],["Metro Manila","1300000000"],["NCR","1300000000"]);
+$("places").innerHTML='<option value="online">'+places.map(p=>'<option value="'+p[0]+'">').join("");
+function resolvePlace(raw){ const q=raw.trim().toLowerCase();
+  if(!q) return setPlace(null,true);
+  if(/^(online|anywhere)/.test(q)) return setPlace("online");
+  const hit=places.find(p=>p[0].toLowerCase()===q)||places.find(p=>p[0].toLowerCase().startsWith(q))||places.find(p=>p[0].toLowerCase().includes(q));
+  if(hit) setPlace(byCode[hit[1]]); else { place=null; sel=null; notFound=raw.trim(); update(); } }
+roleEl.addEventListener("change",()=>{ drawGoal(); update(); });
+inEl.addEventListener("change",()=>resolvePlace(inEl.value));
+$("fit-form").addEventListener("submit",e=>{ e.preventDefault(); resolvePlace(inEl.value); });
+$("go-online").addEventListener("click",()=>setPlace("online"));
+$("geo").addEventListener("click",()=>{ if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(pos=>{ const x=(pos.coords.longitude-116.8)*Math.cos(12*Math.PI/180)*60, y=(21.3-pos.coords.latitude)*60;
+    setPlace(D.geo.slice().sort((a,b)=>Math.hypot(a.c[0]-x,a.c[1]-y)-Math.hypot(b.c[0]-x,b.c[1]-y))[0]); }); });
+
+/* ===== courses as swatches ===== */
+$("tracks").innerHTML=TRACKS.map(t=>`<article class="label track" data-k="${t.k}" style="--c:${TC[t.k]}"><div class="cloth-sw">${swatch(t.k,6)}</div><div class="body"><span class="cap who">${t.who}</span><h3>${t.name}</h3><span class="m">${t.meta}</span><p>${t.p}</p><button type="button" class="choose" data-k="${t.k}" aria-pressed="false">Choose this course</button></div></article>`).join("");
+// a card chooses its course in place (clicking the chosen card again clears it), and opens the details below
+$("tracks").querySelectorAll(".track").forEach(card=>card.addEventListener("click",e=>{ if(e.target.closest("a")) return;
+  const k=card.dataset.k; if(fitTrack()===k){ roleEl.value=""; drawGoal(); update(); return; }
+  pickTrack(k,false); $("course-preview").open=true; }));
+
+// a session's "Pre-register" remembers the session; the Pre-register section then opens that session's own form
+const SESS={}; D.sessions.concat(D.online).forEach(x=>SESS[x.id]=x);
+let regSession=null;
+function renderReg(){ const box=$("reg-session"), btn=$("reg-btn");
+  if(regSession){ const x=regSession, t=day(x.date);
+    box.innerHTML='<div class="yours"><span class="d">'+t.d+' '+t.m+'</span><span><b>Your session:</b> '+(x.city?esc(x.city)+", "+byCode[x.prov].name:"Online")+' · '+x.time+'</span><span>'+x.tracks.map(k=>TR[k].short).join(", ")+' · <a href="#sessions">Change session</a></span></div>';
+    btn.href=x.form; $("reg-btn-t").textContent="Register for this session";
+  } else { box.innerHTML='<p class="hint">Choose a session in the <a href="#sessions">schedule</a> to register for it, or use the general form.</p>';
+    btn.href=FORM; $("reg-btn-t").textContent="Pre-register now"; } }
+document.addEventListener("click",e=>{ const a=e.target.closest("a[data-sid]"); if(a&&SESS[a.dataset.sid]){ regSession=SESS[a.dataset.sid]; renderReg(); } });
+renderReg();
+
+// "About this course" in the hero opens the details for the chosen course
+document.addEventListener("click",e=>{ const a=e.target.closest('a[href="#course-preview"]'); if(a) $("course-preview").open=true; });
+
+/* ===== course details: one preview that follows the chosen course ===== */
+const GEMINI_LMS="https://edu.exceedlms.com/student/catalog/list?category_ids=11245-google-ai-training", DEEPMIND_LMS="https://www.skills.google/paths/3135";
+const PREVIEW={
+ teachers:{google:"Generative AI for Educators with Gemini",lms:GEMINI_LMS,lmsName:"Gemini for Education",
+   learn:["Use Gemini to plan lessons, make materials and give feedback.","Use AI responsibly with your students.","Plan how you'll teach AI basics to your class."],
+   end:"Pass the Google Gemini Certified Educator exam, then get your certificate of completion.",share:true},
+ gemini:{google:"Your Essential Guide to Google AI for College",lms:GEMINI_LMS,lmsName:"Gemini for Education",
+   learn:["Use Gemini to research, write and study better.","Use AI responsibly in your schoolwork.","Find ways to use AI in your field."],
+   end:"Pass the Google Gemini Certified Student exam, then get your certificate of completion."},
+ deepmind:{google:"Google DeepMind: AI Research Foundations",lms:DEEPMIND_LMS,lmsName:"Google Skills",
+   learn:["Learn how language models work.","Represent language data and design neural networks.","Train your own small language model in a challenge lab."],
+   end:"Earn the Google DeepMind skill badge, then get your certificate of completion."},
+ faculty:{google:"Google DeepMind: AI Research Foundations",lms:DEEPMIND_LMS,lmsName:"Google Skills",
+   learn:["Learn how language models work, and train a small one in a challenge lab.","Connect these ideas to your teaching and research.","Write an AI Action Plan for one course or research project."],
+   end:"Earn the Google DeepMind skill badge and submit your AI Action Plan, then get your certificate of completion."}};
+function renderPreview(){ const k=fitTrack(), body=$("cp-body");
+  if(!k){ $("cp-sum").textContent="See course details"; body.innerHTML='<p class="fs-lede">Choose a course above, or fill in the sentence at the top, to see its details here.</p>'; return; }
+  const t=TR[k], P=PREVIEW[k];
+  $("cp-sum").textContent="Course details: "+t.name;
+  body.innerHTML=`<div class="cp">
+    <div class="cp-head"><span class="cp-sw">${swatch(k,4)}</span><div><span class="cap" style="color:var(--muted)">${t.who}</span><h3>${t.name}</h3><span class="m">${t.meta}</span></div></div>
+    <div class="fs-grid">
+      <section><h3>What you'll learn</h3><ul>${P.learn.map(x=>`<li>${x}</li>`).join("")}</ul></section>
+      <section><h3>Google course</h3><p class="cp-p">${P.google}, on ${P.lmsName}.</p>
+        <p class="must" role="note"><span class="must-i" aria-hidden="true">!</span><span><a href="#register">Pre-register with SmartCT first</a>, so your certificate counts.</span></p>
+        <p class="cp-p"><a href="${P.lms}">Preview it on Google ↗</a></p>
+        <h3 style="margin-top:16px">To finish</h3><p class="cp-p">${P.end}</p>${P.share?`<p class="cp-p"><span class="only-tag"><span class="swatch">${swatch("teachers",2.5)}</span>K–12 teachers only</span><br>Then teach AI basics to your students within 30–45 days.</p>`:""}</section>
+    </div>
+    <div class="cp-go"><a class="btn" href="#register">Pre-register for this course →</a><a href="#sessions">See sessions for this course ↓</a></div></div>`; }
+
+/* ===== how it works: the cloth grows with each step ===== */
+function loomStep(n){ const W=160,H=70,cols=20,rows=8,s=W/cols, rh=H/rows; let h=`<svg viewBox="0 0 ${W} ${H+8}" aria-hidden="true">`;
+  const wr=[0,0,3,6,8][n]; const cs=["#EE402F","#293B56","#4285F4","#293B56","#34A550","#293B56","#FFCE00","#293B56"];
+  for(let r=0;r<wr;r++) h+=`<rect x="0" y="${r*rh+1}" width="${W}" height="${rh-2}" fill="${cs[r]}"/>`;
+  for(let c=0;c<cols;c++){ h+=`<rect x="${c*s+1.5}" y="0" width="${s-3}" height="${H}" fill="#FBF7E6" stroke="#d8d0b6" stroke-width=".5"/>`; }
+  for(let r=0;r<wr;r++) for(let c=0;c<cols;c++) if((r+c)%2) h+=`<rect x="${c*s}" y="${r*rh+1}" width="${s}" height="${rh-2}" fill="${cs[r]}"/>`;
+  if(n===4) for(let c=0;c<cols;c++) h+=`<line x1="${c*s+s/2}" y1="${H}" x2="${c*s+s/2}" y2="${H+7}" stroke="#293B56" stroke-width="1"/>`;
+  return h+"</svg>"; }
+$("steps").querySelectorAll(".step").forEach((li,i)=>li.insertAdjacentHTML("afterbegin",loomStep(i+1)));
+
+/* ===== sessions, tagged with their course patterns ===== */
+let all=false;
+function sessCard(s){ const t=day(s.date); return '<li class="sess"><span class="d">'+t.d+'<small>'+t.m+'</small></span><span><b>'+(s.city?esc(s.city)+", "+byCode[s.prov].name:"Online, from anywhere")+'</b><span class="t">'+s.time+' · '+s.tracks.map(k=>'<span class="swatch">'+swatch(k,2.5)+'</span> '+TR[k].short).join(" ")+'</span></span><span class="r"><span class="'+(s.seats<12?"low":"")+'">'+s.seats+' seats</span><br><a href="#register" data-sid="'+s.id+'">Pre-register →</a></span></li>'; }
+// the schedule starts from the sentence's course, and anyone can switch it
+let schedCourse=null, schedNear=true;
+function renderChips(){ const c=$("schips"); c.classList.toggle("hide",!D.sessions.length&&!D.online.length);
+  c.innerHTML='<button type="button" data-c="" aria-pressed="'+!schedCourse+'">All courses</button>'+K4.map(k=>'<button type="button" data-c="'+k+'" aria-pressed="'+(schedCourse===k)+'"><span class="swatch">'+swatch(k,2.5)+'</span>'+TR[k].short+'</button>').join("")
+    +(sel?'<button type="button" class="near" data-near aria-pressed="'+schedNear+'">Nearest to '+esc(sel.name)+' first</button>':'');
+  c.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{ schedCourse=b.dataset.c||null; all=false; renderSessions(); }));
+  const n=c.querySelector("[data-near]"); if(n) n.addEventListener("click",()=>{ schedNear=!schedNear; renderSessions(); }); }
+function renderSessions(){ const k=schedCourse;
+  let L=D.sessions.filter(s=>!k||s.tracks.includes(k));
+  L=sel&&schedNear?nearFor(k,sel).map(o=>o.s):L.sort((a,b)=>a.date<b.date?-1:1);
+  renderChips();
+  $("slist").innerHTML=L.length?(all?L:L.slice(0,6)).map(sessCard).join(""):'<li class="empty label">'+(D.sessions.length?'No in-person sessions for this course yet.':'No sessions scheduled yet.')+' <a href="#register">Pre-register</a> and we\'ll email you when one opens.</li>';
+  $("more").classList.toggle("hide",L.length<=6); $("more").textContent=all?"Show fewer":"Show all "+L.length+" sessions";
+  const O=onlineFor(k); $("olist").innerHTML=O.map(sessCard).join(""); $("olist").classList.toggle("hide",!O.length); $("olabel").classList.toggle("hide",!O.length); }
+$("more").addEventListener("click",()=>{ all=!all; renderSessions(); });
+
+/* ===== stories ===== */
+$("storylist").innerHTML=D.stories.length?"":'<p class="empty label">Our first stories will appear here after our first sessions.</p>';
+if(D.stories.length) $("storylist").innerHTML=D.stories.map(s=>`<article class="label story"><div class="top">${swatch(s.track,2.5)}</div><div class="in"><q><span class="tbd">${esc(s.quote)}</span></q><div class="who"><b><span class="tbd">${esc(s.name)}</span></b><span>${esc(s.role)}</span></div><span class="cap place">${esc(s.city)} · ${TR[s.track].short}</span></div></article>`).join("");
+$("rem").innerHTML=[["#4285F4","One email everywhere.","The same Google email on the SmartCT form, the AVPN platform and Google."],["#EE402F","Your name as on your ID,","so your certificates match."],["#34A550","Didn't pass?","Gemini courses can retake after 8 days. DeepMind courses can retry the lab."],["#DE884E","Questions?",'Email <a href="mailto:helpdesk.aireadyasean@smartct.org">helpdesk.aireadyasean@smartct.org</a>.']]
+  .map(r=>`<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="6" width="16" height="6" fill="${r[0]}"/><rect x="6" y="1" width="6" height="16" fill="#293B56"/><rect x="1" y="6" width="5" height="6" fill="${r[0]}"/><rect x="12" y="6" width="5" height="6" fill="${r[0]}"/></svg><span><b>${r[1]}</b> ${r[2]}</span></li>`).join("");
+$("fbands").innerHTML=K4.map(k=>swatch(k,6)).join("");
+document.querySelectorAll("[data-sw]").forEach(e=>e.innerHTML=swatch(e.dataset.sw,2.5));
+
+/* ===== the woven map ===== */
+const S=D.S, W=$("wmap"), CELLS=$("cells"), MARKS=$("marks");
+const NOT_PROV=new Set(["1300000000","0990100000","1999900000"]);
+let warp=""; for(let i=-90;i<180;i++) warp+=`<line x1="${i*S+S/2}" y1="-400" x2="${i*S+S/2}" y2="1400"/>`; $("warp").innerHTML=warp;
+D.geo.forEach(u=>{ const a=D.cells[u.code]||[]; let h=`<g class="prov" data-code="${u.code}">`;
+  for(let i=0;i<a.length;i+=2){ const x=a[i]*S, y=a[i+1]*S, over=(a[i]+a[i+1])%2;
+    h+=`<rect class="c" x="${x+.5}" y="${y+.5}" width="${S-1}" height="${S-1}"/>`;
+    h+=over?`<rect class="h" x="${x+S*.32}" y="${y+.9}" width="${S*.36}" height="${S-1.8}"/>`:`<rect class="v" x="${x+.9}" y="${y+S*.32}" width="${S-1.8}" height="${S*.36}"/>`; }
+  CELLS.insertAdjacentHTML("beforeend",h+"</g>"); u.g=CELLS.lastElementChild; });
+// our own records, by province
+const trained={}, heldBy={}, upBy={}, storyBy={};
+D.held.forEach(e=>{ (heldBy[e.prov]=heldBy[e.prov]||[]).push(e); for(const k in e.att) if(k!=="trainers"){ trained[e.prov]=trained[e.prov]||{}; trained[e.prov][k]=(trained[e.prov][k]||0)+e.att[k]; } });
+D.sessions.forEach(s=>(upBy[s.prov]=upBy[s.prov]||[]).push(s));
+D.stories.forEach(s=>(storyBy[s.prov]=storyBy[s.prov]||[]).push(s));
+const tsum=(p,k)=>{ const o=trained[p]||{}; return k?(o[k]||0):Object.values(o).reduce((a,b)=>a+b,0); };
+const heldSessions=D.held.filter(e=>!e.att.trainers), trainers=D.held.reduce((a,e)=>a+(e.att.trainers||0),0);
+const totalTrained=D.geo.reduce((a,u)=>a+tsum(u.code),0);
+const reached=D.geo.filter(u=>tsum(u.code)>0), reachedProv=reached.filter(u=>!NOT_PROV.has(u.code)).length;
+const BASE="#e7e2d1", RAMP=["#C5E3F7","#88B6DA","#4A8BC6","#00569D"], TINT={all:"#4A8BC6",teachers:"#EE402F",gemini:"#4285F4",deepmind:"#34A550",faculty:"#FFCE00"};
+let layer="trained", course="all", focus=null;
+const LAYERS=[["upcoming","Upcoming sessions"],["held","Sessions held"],["trained","People trained"],["stories","Stories"]];
+const icon=l=>({upcoming:'<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" transform="rotate(45 8 8)" fill="#fff" stroke="#293B56" stroke-width="2"/></svg>',
+  held:'<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" transform="rotate(45 8 8)" fill="#293B56"/></svg>',
+  trained:'<svg viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" fill="#C5E3F7"/><rect x="9" y="1" width="6" height="6" fill="#4A8BC6"/><rect x="1" y="9" width="6" height="6" fill="#88B6DA"/><rect x="9" y="9" width="6" height="6" fill="#00569D"/></svg>',
+  stories:'<svg viewBox="0 0 16 16"><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.7 14.3l1.1-4.9L1 6.1l5-.5z" fill="#FFCE00" stroke="#293B56"/></svg>'}[l]);
+$("layers").innerHTML=LAYERS.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="false">${icon(l[0])}${l[1]}</button>`).join("");
+$("chips").innerHTML='<button type="button" data-c="all" aria-pressed="true">All courses</button>'+K4.map(k=>`<button type="button" data-c="${k}" aria-pressed="false"><span class="swatch">${swatch(k,2.5)}</span>${TR[k].short}</button>`).join("");
+const ZOOM={all:[40,20,540,980],luzon:[90,20,420,560],visayas:[150,470,400,330],mindanao:[170,640,420,380]};
+$("zoom").innerHTML=[["all","Whole country"],["luzon","Luzon"],["visayas","Visayas"],["mindanao","Mindanao"]].map(z=>`<button type="button" data-z="${z[0]}" aria-pressed="${z[0]==="all"}">${z[1]}</button>`).join("");
+if(!heldSessions.length){ $("tally").outerHTML='<p class="empty label start">We start soon. Every province we reach will be woven into this map.</p>'; }
+else $("tally").innerHTML=[["held",heldSessions.length,"sessions held"],["trained",totalTrained,"people trained"],["trained",reachedProv,"provinces reached"],["held",trainers,"Master Trainers"]].map(t=>`<button type="button" data-goto="${t[0]}"><b>${fmt(t[1])}</b><span>${t[2]}</span></button>`).join("");
+if($("tally")) $("tally").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ setLayer(b.dataset.goto); }));
+$("layers").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>setLayer(b.dataset.l)));
+$("chips").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ course=b.dataset.c; drawMap(); }));
+$("zoom").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ $("zoom").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); W.setAttribute("viewBox",ZOOM[b.dataset.z].join(" ")); }));
+function setLayer(l){ layer=l; drawMap(); }
+const kOK=ts=>course==="all"||ts.includes(course);
+function valueOf(code){ const k=course==="all"?null:course;
+  if(layer==="trained") return tsum(code,k);
+  if(layer==="held") return (heldBy[code]||[]).filter(e=>!e.att.trainers&&kOK(Object.keys(e.att))).length;
+  if(layer==="upcoming") return (upBy[code]||[]).filter(s=>kOK(s.tracks)).length;
+  return (storyBy[code]||[]).filter(s=>kOK([s.track])).length; }
+const unitWord={trained:["person trained","people trained"],held:["session held","sessions held"],upcoming:["upcoming session","upcoming sessions"],stories:["story","stories"]};
+function drawMap(){ $("layers").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===layer));
+  $("chips").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===course));
+  const vals=D.geo.map(u=>valueOf(u.code)), mx=Math.max(1,...vals);
+  const steps=[1,2,3,4].map(i=>Math.ceil(mx*i/4));
+  D.geo.forEach((u,i)=>{ const v=vals[i]; let f=BASE;
+    if(v>0) f=layer==="trained"?RAMP[Math.min(3,steps.findIndex(s=>v<=s))]:TINT[course];
+    u.g.querySelectorAll("rect.c").forEach(r=>r.setAttribute("fill",f)); u.g.classList.toggle("sel",focus===u.code); });
+  // markers: diamonds for sessions, stars for stories
+  let m="", col="#293B56";
+  const dia=(x,y,fill,stroke)=>`<rect class="mk" x="${x-5}" y="${y-5}" width="10" height="10" transform="rotate(45 ${x} ${y})" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  const seen={};
+  if(layer==="upcoming") D.sessions.filter(s=>kOK(s.tracks)).forEach(s=>{ const key=s.x+","+s.y; if(seen[key]) return; seen[key]=1; m+=dia(s.x,s.y,"#fff",col); });
+  if(layer==="held") heldSessions.filter(e=>kOK(Object.keys(e.att))).forEach(e=>{ const key=e.x+","+e.y; if(seen[key]) return; seen[key]=1; m+=dia(e.x,e.y,col,"#fff"); });
+  if(layer==="stories") D.stories.filter(s=>kOK([s.track])).forEach(s=>{ m+=`<path class="mk" transform="translate(${s.x} ${s.y}) scale(1.5)" d="M0,-7 L2,-2.3 L7,-2 L3.2,1.2 L4.3,6.2 L0,3.6 L-4.3,6.2 L-3.2,1.2 L-7,-2 L-2,-2.3Z" fill="#FFCE00" stroke="#293B56" stroke-width="1"/>`; });
+  MARKS.innerHTML=m;
+  // summary, legend, table
+  const tot=vals.reduce((a,b)=>a+b,0), places=D.geo.filter((u,i)=>vals[i]>0), np=places.filter(u=>!NOT_PROV.has(u.code)).length, ncr=places.some(u=>u.code==="1300000000");
+  const where=np+" province"+(np===1?"":"s")+(ncr?" and Metro Manila":"");
+  const cword=course==="all"?"":" for "+TR[course].short;
+  $("summary").textContent=tot?`${fmt(tot)} ${unitWord[layer][tot===1?0:1]}${cword} in ${where}.`:(layer==="upcoming"?`No sessions scheduled yet${cword}.`:layer==="held"?`No sessions held yet${cword}.`:layer==="trained"?`No one trained yet${cword}.`:`No stories yet${cword}.`);
+  $("legend").innerHTML=(layer==="trained"
+    ?RAMP.map((c,i)=>`<span><i style="background:${c}"></i>${i?steps[i-1]+1:1}–${steps[i]}</span>`).join("")
+    :`<span><i style="background:${TINT[course]}"></i>Province with ${unitWord[layer][1]}</span>`+(layer==="upcoming"?`<span><i style="background:#fff;border:2px solid ${col};transform:rotate(45deg) scale(.8)"></i>Session</span>`:layer==="held"?`<span><i style="background:${col};transform:rotate(45deg) scale(.8)"></i>Session held</span>`:`<span><i style="background:#FFCE00;border:1px solid #293B56"></i>Story</span>`))
+    +`<span><i style="background:${BASE}"></i>Not yet</span>`;
+  $("table").innerHTML=`<tr><th>Province</th><th>${unitWord[layer][1]}</th></tr>`+places.map(u=>[u,vals[D.geo.indexOf(u)]]).sort((a,b)=>b[1]-a[1]).map(r=>`<tr><td>${r[0].name}</td><td>${r[1]}</td></tr>`).join("");
+  drawDetail(); syncURL(); }
+function detailOf(code){ const u=byCode[code]; let h=`<b>${u.name}</b>`;
+  const t=trained[code]; h+=`<div>${t?fmt(tsum(code))+" trained: "+Object.keys(t).map(k=>t[k]+" "+TR[k].short).join(", "):"No one trained here yet."}</div>`;
+  const up=(upBy[code]||[]), he=(heldBy[code]||[]).filter(e=>!e.att.trainers), st=(storyBy[code]||[]);
+  if(up.length) h+=`<ul>${up.map(s=>`<li>${day(s.date).d} ${day(s.date).m}: ${esc(s.city)}, ${s.tracks.map(k=>TR[k].short).join(", ")}</li>`).join("")}</ul>`;
+  if(he.length) h+=`<div style="margin-top:6px">Held: ${he.map(e=>day(e.date).d+" "+day(e.date).m).join(", ")}</div>`;
+  if(st.length) h+=`<div style="margin-top:6px">${st.length} stor${st.length>1?"ies":"y"} from here ↓</div>`;
+  return h; }
+function drawDetail(){ $("detail").innerHTML=focus?detailOf(focus):"<span style='color:var(--muted)'>Tap a province for details.</span>"; }
+const tip=$("tip"), box=$("mapbox");
+CELLS.addEventListener("mousemove",e=>{ const g=e.target.closest(".prov"); CELLS.querySelectorAll(".hov").forEach(x=>x!==g&&x.classList.remove("hov")); if(!g){ tip.style.opacity=0; return; }
+  g.classList.add("hov"); const u=byCode[g.dataset.code], v=valueOf(u.code), r=box.getBoundingClientRect();
+  tip.innerHTML=`<b>${u.name}</b>${v} ${unitWord[layer][v===1?0:1]}${course==="all"?"":" · "+TR[course].short}`;
+  tip.style.left=Math.min(r.width-250,e.clientX-r.left+14)+"px"; tip.style.top=(e.clientY-r.top+14)+"px"; tip.style.opacity=1; });
+CELLS.addEventListener("mouseleave",()=>{ tip.style.opacity=0; CELLS.querySelectorAll(".hov").forEach(x=>x.classList.remove("hov")); });
+CELLS.addEventListener("click",e=>{ const g=e.target.closest(".prov"); if(!g) return; focus=focus===g.dataset.code?null:g.dataset.code; drawMap(); });
+
+function syncURL(){ if(!live) return; const p=new URLSearchParams(), g=goalEl();
+  if(roleEl.value) p.set("role",roleEl.value); if(g&&g.value) p.set("goal",g.value);
+  if(place) p.set("in",place==="online"?"online":place.name);
+  if(layer!=="trained") p.set("layer",layer); if(course!=="all") p.set("course",course);
+  history.replaceState(null,"",(p.toString()?"?"+p:location.pathname)+location.hash); }
+
+// when the data was last published (the GitHub job stamps it from the sheet)
+{ const u=D.updated.split("-"); $("updated").textContent=(+u[2])+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][+u[1]-1]+" "+u[0]; }
+
+/* the page follows the data: parts with nothing to show yet stay out of the way */
+if(!D.stories.length){ $("stories").classList.add("hide"); document.querySelectorAll('a[href="#stories"]').forEach(a=>a.classList.add("hide")); }
+if(!D.sessions.length&&!D.online.length&&!D.held.length&&!D.stories.length) document.querySelector(".mapgrid").classList.add("nodata");
+
+/* deep links: ?role=teacher&in=Iloilo · ?layer=upcoming&course=gemini */
+const qs=new URLSearchParams(location.search);
+if(!totalTrained) layer="upcoming"; // nothing held yet: open on what's coming
+if(LAYERS.some(l=>l[0]===qs.get("layer"))) layer=qs.get("layer");
+if(TR[qs.get("course")]) course=qs.get("course");
+drawMap();
+if(GOALS[qs.get("role")]) roleEl.value=qs.get("role");
+drawGoal(qs.get("goal")); const where=qs.get("in");
+if(where){ inEl.value=where; resolvePlace(where); } else update();
+live=true;
+})();
+</script>
 </body>
 </html>
